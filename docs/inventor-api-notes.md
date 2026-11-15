@@ -1,3 +1,14 @@
+---
+title: "Inventor 2026 COM API field notes (upstream)"
+type: concept
+updated: 2026-11-15
+sources: [src/inventor_api.py, "upstream NeonGlay/inventor-mcp 112a4e1"]
+related: [concepts/inventor-2024.md, concepts/upstream-and-fork.md]
+tags: [upstream, inventor-api]
+---
+<!-- Cemengal: front matter only, for the wiki lint; the notes below are upstream's, unchanged.
+     What differs on Inventor 2024 is in concepts/inventor-2024.md. -->
+
 # Inventor 2026 COM API — Field Notes
 
 Empirically verified knowledge from driving Autodesk Inventor 2026 through `pywin32`

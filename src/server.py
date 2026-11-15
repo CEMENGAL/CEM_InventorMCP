@@ -1,15 +1,19 @@
 """MCP Server for Autodesk Inventor parametric modeling."""
 
 import json
+import logging
 from mcp.server.fastmcp import FastMCP
 from . import inventor_api as _api
+from .temp_files import TempFolder  # Cemengal: logs in %TEMP%\Cemengal\InventorMCP (docs/decisions/0004)
 
 mcp = FastMCP(
     "Autodesk Inventor",
     instructions=(
         "MCP server for parametric 3D modeling in Autodesk Inventor. "
         "All dimensions are in millimeters. "
-        "Typical workflow: connect → create_part → create_sketch → draw geometry → extrude/revolve → save. "
+        "Typical workflow: connect → create_part → create_sketch → draw geometry → extrude/revolve. "
+        # Cemengal: save only to a path the user gives (docs/decisions/0003)
+        "Save only when the user asks, to the explicit path the user gives. "
         "For anything not covered by a dedicated tool, use execute_python "
         "(persistent namespace, live inv/app/comp/body/tg objects). "
         "After editing inventor_api.py on disk, call reload_api — no server restart needed."
@@ -37,7 +41,10 @@ def execute_python(code: str) -> str:
     Variables you assign persist between calls (one shared namespace).
     Internal COM units are CENTIMETERS — divide mm by 10.
     Returns captured stdout (print your results!) or the traceback on error.
+    Unrestricted: never save or close the user's documents with it; use save_document
+    with the user's explicit path instead.
     """
+    # Cemengal: the docstring's last two lines (unrestricted; never save or close) (docs/decisions/0005)
     import io, contextlib, traceback, math as _math
     ctx = {"inv": inv, "math": _math}
     try:
@@ -121,11 +128,13 @@ def transaction(action: str = "begin", name: str = "MCP batch") -> str:
 
 @mcp.tool()
 def connect(visible: bool = True) -> str:
-    """Connect to Autodesk Inventor. Starts Inventor if not running.
+    """Connect to a running Autodesk Inventor. Launches Inventor only when the server
+    runs with INVENTOR_AUTOSTART=1; otherwise ask the user to start it.
 
     Args:
-        visible: Show Inventor window (default True).
+        visible: Show the Inventor window when the server launches it (default True).
     """
+    # Cemengal: docstring says attach-only, launch with INVENTOR_AUTOSTART=1 (docs/decisions/0002)
     return inv.connect(visible)
 
 
@@ -155,13 +164,15 @@ def create_part(name: str = "", template: str = "metric") -> str:
 
 
 @mcp.tool()
-def save_document(path: str = "") -> str:
-    """Save the active document.
+def save_document(path: str) -> str:
+    """Save the active document as the given file. Only when the user asks, to the path the user gives.
 
     Args:
-        path: Full file path to save as (e.g. "D:/parts/flange.ipt"). If empty, saves in place.
+        path: Full file path to save as (e.g. "D:/parts/flange.ipt"). Required: there is no
+              in-place save, and a path under ACC (ACCDocs) is refused.
     """
-    return inv.save_document(path or None)
+    # Cemengal: path required, no in-place Save (docs/decisions/0003)
+    return inv.save_document(path)
 
 
 @mcp.tool()
@@ -590,7 +601,23 @@ def suppress_feature(indices: str, suppressed: bool = True) -> str:
     return inv.suppress_feature(idx_list, suppressed)
 
 
+def configure_logging(temp: TempFolder | None = None):
+    """Cemengal: the server's log, %TEMP%\\Cemengal\\InventorMCP\\server-yyyyMMdd.log (docs/decisions/0004)."""
+    path = (temp or TempFolder()).log_path("server")
+    handler = logging.FileHandler(path, encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    root = logging.getLogger()
+    root.addHandler(handler)
+    if root.level > logging.INFO or root.level == logging.NOTSET:
+        root.setLevel(logging.INFO)
+    return path
+
+
 def main():
+    try:
+        configure_logging()
+    except Exception:
+        pass  # Cemengal: a refused or unwritable log never stops the server
     mcp.run(transport="stdio")
 
 

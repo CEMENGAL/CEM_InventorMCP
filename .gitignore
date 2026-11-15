@@ -8,3 +8,7 @@ __pycache__/
 OldVersions/
 gen_py/
 SUBMISSION_KIT.md
+
+# Cemengal (docs/workflows/test.md)
+.venv/
+.pytest_cache/

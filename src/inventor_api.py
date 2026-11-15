@@ -46,6 +46,13 @@ class InventorConnection:
             return f"Connected to running Inventor {self._app.SoftwareVersion.DisplayVersion}"
         except Exception:
             pass
+        # Cemengal: attach only; launch Inventor only when INVENTOR_AUTOSTART=1, so an agent never starts the
+        # shared Inventor behind the user's back (docs/decisions/0002).
+        if os.environ.get("INVENTOR_AUTOSTART") != "1":
+            raise RuntimeError(
+                "Inventor is not running. Start Inventor, then call connect again "
+                "(set INVENTOR_AUTOSTART=1 to let the server launch it)."
+            )
         try:
             self._app = win32com.client.Dispatch("Inventor.Application")
             self._app.Visible = visible
@@ -160,17 +167,28 @@ class InventorConnection:
         return doc.ComponentDefinition
 
     def save_document(self, path: str | None = None) -> str:
+        # Cemengal: no in-place Save; only SaveAs to the explicit path the user gave, never under ACC
+        # (docs/decisions/0003, root 0042).
+        path = self._target_path(path, "save")
         doc = self.active_document()
-        if path:
-            path = os.path.abspath(path)
-            doc.SaveAs(path, False)
-            return f"Saved as: {path}"
-        doc.Save()
-        return f"Saved: {doc.FullFileName}"
+        doc.SaveAs(path, False)
+        return f"Saved as: {path}"
+
+    @staticmethod
+    def _target_path(path: str | None, verb: str) -> str:
+        """Cemengal: the explicit, resolved path a save or an export writes, refused under ACC: as typed, absolute,
+        and resolved through junctions, symlinks and 8.3 names (docs/decisions/0003)."""
+        if not path or not path.strip():
+            raise ValueError(f"Refusing to {verb} without an explicit path: ask the user where to {verb} the file.")
+        from .temp_files import resolve_path, under_acc
+        resolved = resolve_path(path.strip())
+        if under_acc(path) or under_acc(os.path.abspath(path.strip())) or under_acc(resolved):
+            raise ValueError(f"Refusing to {verb} under ACC (an ACCDocs folder): {path}")
+        return resolved
 
     def export_document(self, path: str, format: str = "STEP") -> str:
+        path = self._target_path(path, "export")  # Cemengal: explicit path, never under ACC
         doc = self.active_document()
-        path = os.path.abspath(path)
 
         format_upper = format.upper()
         if format_upper == "STEP":

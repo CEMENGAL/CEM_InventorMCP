@@ -3,18 +3,29 @@ name = "inventor-mcp-server"
 version = "0.1.0"
 description = "MCP server for Autodesk Inventor parametric modeling"
 requires-python = ">=3.12"
+# Cemengal: mcp pinned as in CEM_AutocadMCP (FastMCP is in mcp since 1.2); the [cli] extra is not used
+# (docs/concepts/upstream-and-fork.md).
 dependencies = [
-    "mcp[cli]>=1.0.0",
+    "mcp>=1.2,<2",
     "pywin32>=306",
 ]
+
+# Cemengal: the test runner, for development only (docs/workflows/test.md)
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
+# Only the src package ships; tests/ stays out (include = ["src*"]).
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
+
+# Cemengal: pytest settings (docs/workflows/test.md)
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [project.scripts]
 inventor-mcp = "src.server:main"
