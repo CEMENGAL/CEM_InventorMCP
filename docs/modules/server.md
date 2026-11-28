@@ -1,7 +1,7 @@
 ---
 title: "server — src/server.py and src/inventor_api.py, the 36 tools"
 type: module
-updated: 2026-11-15
+updated: 2026-11-28
 sources: [src/server.py, src/inventor_api.py, tests/test_tool_contract.py, tests/test_reads_do_not_modify.py, tests/test_save_needs_path.py, tests/test_connect.py]
 related: [../decisions/0002-attach-only-launch-on-opt-in.md, ../decisions/0003-reads-never-modify-saves-need-a-path.md, ../decisions/0005-execute-python-stays-unrestricted.md, temp-files.md]
 tags: [module, tools, fastmcp]
@@ -9,7 +9,7 @@ tags: [module, tools, fastmcp]
 
 # server: `src/server.py` and `src/inventor_api.py`
 
-`src/server.py` is a FastMCP server (`mcp.server.fastmcp.FastMCP("Autodesk Inventor")`, stdio). Each tool is a
+`src/server.py` is a FastMCP server (`mcp.server.fastmcp.FastMCP("cem-inventormcp")`, stdio; upstream named it `"Autodesk Inventor"`, renamed for root 0050 point 8). Each tool is a
 `@mcp.tool()` function that converts its arguments and calls the module-level `inv = InventorConnection()`.
 `InventorConnection` (`src/inventor_api.py`) holds the COM `Application` in `_app`; every tool argument is in
 millimetres and the wrapper divides by 10 for COM (centimetres). Angles go to COM in radians.

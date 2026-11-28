@@ -1,6 +1,6 @@
 ---
 name: cem-inventormcp-dev
-description: Develop CEM_InventorMCP, the Inventor MCP fork — the Python stdio FastMCP server that drives a running Autodesk Inventor (2024 here) through COM (pywin32), its 36 tools, execute_python, transactions, the attach-only connection, the temp-folder log helper, the live test and the pytest suite with fake COM. Triggers "Inventor MCP", "CEM_InventorMCP", "inventor-mcp", "MCP tool for Inventor".
+description: Develop CEM_InventorMCP, the Inventor MCP fork — the Python stdio FastMCP server that drives a running Autodesk Inventor (2024 here) through COM (pywin32), its 36 tools, execute_python, transactions, the attach-only connection, the temp-folder log helper, the live test and the pytest suite with fake COM. Triggers "Inventor MCP", "CEM_InventorMCP", "cem-inventormcp-local", "inventor-mcp", "MCP tool for Inventor".
 ---
 
 # CEM_InventorMCP development

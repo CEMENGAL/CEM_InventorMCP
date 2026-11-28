@@ -1,9 +1,9 @@
 ---
 title: "Connect an agent — the .venv and .mcp.json"
 type: workflow
-updated: 2026-11-15
+updated: 2026-11-28
 sources: [.mcp.json, .claude/settings.local.json, pyproject.toml, .mcp.json.example, README.md]
-related: [../decisions/0006-venv-on-the-miniforge-python.md, live-test.md, ../decisions/0002-attach-only-launch-on-opt-in.md]
+related: [../sources/issues/CEMENGAL-CEM_Workspace-12.md, ../decisions/0006-venv-on-the-miniforge-python.md, live-test.md, ../decisions/0002-attach-only-launch-on-opt-in.md]
 tags: [setup, mcp, venv]
 ---
 
@@ -19,10 +19,14 @@ python -m venv .venv
 **Claude Code inside this repo** reads the tracked `.mcp.json`:
 
 ```json
-"inventor-mcp": { "type": "stdio", "command": ".venv/Scripts/python.exe", "args": ["-m", "src.server"] }
+"cem-inventormcp-local": { "type": "stdio", "command": ".venv/Scripts/python.exe", "args": ["-m", "src.server"] }
 ```
 
 next to the shared `qmd` server (`http://127.0.0.1:8181/mcp`, root 0020). `.claude/settings.local.json` enables both.
+The entry is named after the repo, with `-local` because the server runs on this machine; the server's own name
+(`serverInfo.name`) is `cem-inventormcp` wherever it runs, and the tools read `mcp__cem-inventormcp-local__<tool>`
+(root [0050](../../../../docs/decisions/0050-skills-and-wikis-live-on-the-platform.md) point 8,
+[CEMENGAL/CEM_Workspace#12](../sources/issues/CEMENGAL-CEM_Workspace-12.md); `tests/test_tool_contract.py` pins both).
 The path is relative: Claude Code starts a project server in the project folder. The editable install puts `src` on
 the `.venv`'s path, so the server also starts from any working folder (the live test uses `%TEMP%`).
 

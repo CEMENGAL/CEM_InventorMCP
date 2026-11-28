@@ -30,3 +30,17 @@ def test_every_tool_has_a_description():
 def test_save_document_requires_a_path_in_its_schema():
     save = next(t for t in tools() if t.name == "save_document")
     assert "path" in save.inputSchema.get("required", [])
+
+
+def test_server_is_named_after_its_repo():
+    # Cemengal: root decision 0050 point 8 (CEMENGAL/CEM_Workspace#12); the entry adds -local, the server does not
+    assert server.mcp.name == "cem-inventormcp"
+
+
+def test_mcp_json_entry_is_named_after_its_repo_with_local():
+    import json
+    from pathlib import Path
+
+    entries = json.loads((Path(__file__).resolve().parents[1] / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+    assert "cem-inventormcp-local" in entries
+    assert "inventor-mcp" not in entries

@@ -7,7 +7,7 @@ from . import inventor_api as _api
 from .temp_files import TempFolder  # Cemengal: logs in %TEMP%\Cemengal\InventorMCP (docs/decisions/0004)
 
 mcp = FastMCP(
-    "Autodesk Inventor",
+    "cem-inventormcp",  # Cemengal: named after its repo, root decision 0050 point 8 (CEMENGAL/CEM_Workspace#12)
     instructions=(
         "MCP server for parametric 3D modeling in Autodesk Inventor. "
         "All dimensions are in millimeters. "

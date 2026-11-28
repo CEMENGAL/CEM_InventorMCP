@@ -1,7 +1,7 @@
 ---
 title: "Live test — through the MCP stdio server against a running Inventor 2024"
 type: workflow
-updated: 2026-11-15
+updated: 2026-11-28
 sources: [live_test.py, .mcp.json, tests/test_live_test_quit.py, "independent security review, pass 1 (Low: --quit)"]
 related: [test.md, connect-an-agent.md, ../concepts/inventor-2024.md, ../decisions/0003-reads-never-modify-saves-need-a-path.md]
 tags: [live, mcp, smoke-test]
@@ -37,7 +37,7 @@ A document the user opens during the run is never closed. An Inventor that was r
 quit. `tests/test_live_test_quit.py` pins it with fake COM objects and fake processes.
 
 `live_test.py` is an MCP client (`mcp.ClientSession` over `stdio_client`). It starts the server as `.mcp.json`'s
-`inventor-mcp` entry declares (the `.venv` Python with `-m src.server`), working folder `%TEMP%`, then:
+`cem-inventormcp-local` entry declares (the `.venv` Python with `-m src.server`), working folder `%TEMP%`, then:
 
 1. `list_tools`: 36 tools;
 2. `connect` (attach), `create_part(template="metric")`: a new unsaved part;

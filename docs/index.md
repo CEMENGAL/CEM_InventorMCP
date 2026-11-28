@@ -1,7 +1,7 @@
 ---
 title: "CEM_InventorMCP wiki — index"
 type: index
-updated: 2026-11-15
+updated: 2026-11-28
 sources: [README.md, src/server.py, src/inventor_api.py, CLAUDE.md]
 related: [overview.md, log.md]
 tags: [index]
@@ -100,3 +100,4 @@ runs **Inventor Professional 2024** (Spanish UI). Upstream vs our parts: [upstre
 ### Issues
 
 - [CEMENGAL/CEM_InventorMCP#1](sources/issues/CEMENGAL-CEM_InventorMCP-1.md): the bootstrap issue and its outcome; its record is in commits 2026-11.
+- [CEMENGAL/CEM_Workspace#12](sources/issues/CEMENGAL-CEM_Workspace-12.md): MCP entries named after their repo; `inventor-mcp` became `cem-inventormcp-local`, the server `cem-inventormcp`.

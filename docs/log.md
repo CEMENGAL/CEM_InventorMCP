@@ -1,7 +1,7 @@
 ---
 title: "Wiki log"
 type: log
-updated: 2026-11-15
+updated: 2026-11-28
 sources: []
 related:
   - index.md
@@ -54,3 +54,13 @@ SEC-1 closed by the same fix, SEC-2 fixed and rechecked; I-3 (check-then-write w
 note window) open as [known gaps](concepts/known-gaps.md) 11 and 12. The [issue page](sources/issues/CEMENGAL-CEM_InventorMCP-1.md)
 gained the outcome; the temp-folder pages now say their SEC-1 is CEM_AutocadMCP's, not this review's. One commit on
 `main`, pushed to `origin`.
+
+## [2026-11-28] ingest | MCP entry renamed cem-inventormcp-local, server named cem-inventormcp (CEMENGAL/CEM_Workspace#12)
+
+Root [0050](../../../docs/decisions/0050-skills-and-wikis-live-on-the-platform.md) point 8: each Cemengal MCP entry is
+named after its repo, with `-local` while it runs on this machine. `.mcp.json`'s `inventor-mcp` is
+`cem-inventormcp-local` (tools `mcp__cem-inventormcp-local__<tool>`), `live_test.py` reads it, and the server's own name
+is `cem-inventormcp` (was upstream's `"Autodesk Inventor"`, marked `# Cemengal`); `tests/test_tool_contract.py` pins
+both. Upstream's names and documents stay. The missing `.venv` was rebuilt on python.org's 3.13.16. Updated
+[connect an agent](workflows/connect-an-agent.md), [live test](workflows/live-test.md), [server](modules/server.md);
+recorded in [CEMENGAL/CEM_Workspace#12](sources/issues/CEMENGAL-CEM_Workspace-12.md).

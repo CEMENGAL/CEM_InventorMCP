@@ -1,6 +1,6 @@
 """Cemengal: live test through the MCP stdio server against a running Inventor (docs/workflows/live-test.md).
 
-Starts the server exactly as .mcp.json declares it ("inventor-mcp"), with the working folder set to %TEMP%, then,
+Starts the server exactly as .mcp.json declares it ("cem-inventormcp-local"), with the working folder set to %TEMP%, then,
 in a NEW unsaved part: a 100 x 60 x 10 mm plate with a tapped M8 hole, its parameters read back, the plate
 thickness changed through its parameter and read back again. Nothing is saved.
 
@@ -54,7 +54,7 @@ def check(ok: bool, what: str) -> None:
 
 
 def server_parameters() -> StdioServerParameters:
-    entry = json.loads((REPO / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["inventor-mcp"]
+    entry = json.loads((REPO / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["cem-inventormcp-local"]
     command = Path(entry["command"])
     if not command.is_absolute():
         command = REPO / command  # Claude Code resolves it from the project folder
