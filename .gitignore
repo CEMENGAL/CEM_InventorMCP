@@ -12,3 +12,5 @@ SUBMISSION_KIT.md
 # Cemengal (docs/workflows/test.md)
 .venv/
 .pytest_cache/
+.claude/settings.local.json
+.codex/
