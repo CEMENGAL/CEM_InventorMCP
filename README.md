@@ -22,7 +22,7 @@ Claude: creates sketch → hexagon → extrude → tapped M16×2 hole →
 
 ## Requirements
 
-- Windows with **Autodesk Inventor** (developed and tested on Inventor 2026; older versions may need enum adjustments — see [docs/inventor-api-notes.md](docs/inventor-api-notes.md))
+- Windows with **Autodesk Inventor** (developed and tested on Inventor 2026; older versions may need enum adjustments — see `inventor-api-notes.md` in the CEM_InventorMCP box on the CEM platform, `AGENTS.md`) <!-- Cemengal: docs/ left the repo (CEMENGAL/CEM_Workspace#22) -->
 - **Python 3.12+**
 - `pip install "mcp[cli]" pywin32`
 
@@ -77,7 +77,7 @@ Inventor's COM API documentation is wrong or silent about many things in recent 
 - Sheet-metal `FlangeDefinition`: the Distance argument is **silently ignored**; the real height is set via `feature.Definition.HeightExtent.Distance.Expression` (and the angle is in radians — pass `90` and you get 5156°)
 - `CreateLinearPlacementDefinition` requires a `BiasPoint` argument that dynamic dispatch won't tell you about
 - Edge indices renumber after every feature; fillets shift adjacent edges
-- …and more in [docs/inventor-api-notes.md](docs/inventor-api-notes.md)
+- …and more in `inventor-api-notes.md`, in the CEM_InventorMCP box on the CEM platform (`AGENTS.md`) <!-- Cemengal: docs/ left the repo (CEMENGAL/CEM_Workspace#22) -->
 
 ## Architecture
 
@@ -85,8 +85,8 @@ Inventor's COM API documentation is wrong or silent about many things in recent 
 src/server.py        FastMCP server — tool definitions (stdio transport)
 src/inventor_api.py  InventorConnection — COM wrapper, all geometry logic (mm units)
 skills/              Agent Skills for Claude
-docs/                Hard-won API knowledge
 ```
+<!-- Cemengal: the docs/ line dropped; the API notes are in the CEM_InventorMCP box (CEMENGAL/CEM_Workspace#22) -->
 
 ## Contributing
 
