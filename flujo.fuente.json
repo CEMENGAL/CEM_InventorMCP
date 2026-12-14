@@ -1,0 +1,324 @@
+{
+  "formato": "cem-flujo/1",
+  "agente": "CEM_InventorMCP",
+  "titulo": "Modelar una pieza en Autodesk Inventor",
+  "que_hace": "Deja que un modelo dibuje en tu Inventor abierto la pieza que le pides, en milímetros, con 36 herramientas MCP, y la guarda o la exporta solo cuando tú lo pides y a la ruta que das.",
+  "actores": {
+    "tu": {"etiqueta": "Tú", "tipo": "persona"},
+    "modelo": {"etiqueta": "Modelo", "tipo": "modelo", "aclara": "El modelo del cliente MCP (Claude Code) que elige cada herramienta y sus valores."},
+    "cliente": {"etiqueta": "Claude Code", "tipo": "codigo", "aclara": "El programa cliente que arranca el servidor; no el modelo."},
+    "servidor": {"etiqueta": "Servidor MCP", "tipo": "codigo", "aclara": "src/server.py y src/inventor_api.py: código, sin juicio."},
+    "inventor": {"etiqueta": "Inventor", "tipo": "codigo", "aclara": "Autodesk Inventor, el programa de Autodesk que construye la geometría."}
+  },
+  "reglas_generales": [
+    {"actor": "servidor", "texto": "Todas las medidas de las herramientas van en milímetros; Inventor trabaja en centímetros y el servidor convierte."},
+    {"actor": "servidor", "texto": "Una herramienta de lectura nunca cambia el documento."},
+    {"actor": "servidor", "texto": "Nada se guarda ni se exporta sin una ruta explícita, y nunca bajo una carpeta ACCDocs."},
+    {"actor": "servidor", "texto": "Nunca arranca Inventor por su cuenta: solo si el servidor se lanzó con INVENTOR_AUTOSTART=1."},
+    {"actor": "modelo", "texto": "execute_python no tiene restricciones: nunca guarda, cierra ni sale de tu trabajo con ella; para guardar usa save_document con tu ruta."},
+    {"actor": "servidor", "texto": "Su registro va solo a %TEMP%\\Cemengal\\InventorMCP\\, que se limpia sola."}
+  ],
+  "pasos": [
+    {
+      "clave": "inicio",
+      "tipo": "inicio",
+      "titulo": "Inicio",
+      "que_es": "Lo que tiene que estar en marcha antes del primer pedido.",
+      "nodos": [
+        {
+          "clave": "arrancar-servidor",
+          "tipo": "tarea",
+          "titulo": "El servidor arranca",
+          "que_es": "El servidor MCP cem-inventormcp, por stdio, en este ordenador.",
+          "pasa": [
+            {"actor": "cliente", "texto": "Arranca el servidor desde .mcp.json como .venv\\Scripts\\python.exe -m src.server."},
+            {"actor": "servidor", "texto": "Abre su registro del día, server-yyyyMMdd.log; si no puede escribirlo, arranca igual."}
+          ],
+          "sale": "Las 36 herramientas, a disposición del modelo."
+        },
+        {
+          "clave": "abrir-inventor",
+          "tipo": "tarea",
+          "titulo": "Inventor abierto",
+          "que_es": "El Inventor en el que se dibuja es el tuyo, compartido con otros agentes.",
+          "pasa": [
+            {"actor": "tu", "texto": "Abres Inventor en este ordenador, o dejas el que ya tienes abierto."}
+          ],
+          "sale": "Un Inventor en marcha."
+        }
+      ]
+    },
+    {
+      "clave": "pedido",
+      "tipo": "paso",
+      "titulo": "El pedido",
+      "que_es": "Lo que quieres modelar.",
+      "nodos": [
+        {
+          "clave": "pedir-pieza",
+          "tipo": "tarea",
+          "titulo": "Pides la pieza",
+          "que_es": "La pieza descrita con palabras y medidas.",
+          "pasa": [
+            {"actor": "tu", "texto": "Describes la pieza y sus medidas en milímetros."},
+            {"actor": "modelo", "texto": "La convierte en una secuencia de herramientas: conectar, crear la pieza, bocetar y dar forma."}
+          ],
+          "sale": "El plan de llamadas del modelo."
+        }
+      ]
+    },
+    {
+      "clave": "conexion",
+      "tipo": "paso",
+      "titulo": "Conectar con Inventor",
+      "que_es": "La herramienta connect se engancha al Inventor abierto.",
+      "nodos": [
+        {
+          "clave": "conectar",
+          "tipo": "tarea",
+          "titulo": "connect",
+          "que_es": "El enganche por COM.",
+          "pasa": [
+            {"actor": "modelo", "texto": "Llama a connect."},
+            {"actor": "servidor", "texto": "Busca el Inventor en marcha por COM (GetActiveObject), sin gen_py."}
+          ],
+          "sale": "La conexión, o el motivo por el que no la hay."
+        },
+        {
+          "clave": "hay-inventor",
+          "tipo": "rombo",
+          "titulo": "¿Hay un Inventor en marcha?",
+          "decide": [
+            {"actor": "servidor", "texto": "Si COM encuentra Inventor, se engancha a él y devuelve su versión."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "crear-pieza"},
+            {"respuesta": "no", "sigue": "autostart"}
+          ]
+        },
+        {
+          "clave": "autostart",
+          "tipo": "rombo",
+          "titulo": "¿Puede arrancarlo?",
+          "decide": [
+            {"actor": "servidor", "texto": "Solo arranca Inventor si se lanzó con INVENTOR_AUTOSTART=1, y entonces lo muestra si visible es true."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "crear-pieza"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "conectar",
+              "titulo": "Inventor no está abierto",
+              "pasa": [
+                {"actor": "servidor", "texto": "Devuelve el error: arranca Inventor y vuelve a llamar a connect."},
+                {"actor": "modelo", "texto": "Te pide que abras Inventor; nunca lo arranca por otro camino."},
+                {"actor": "tu", "texto": "Abres Inventor."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "documento",
+      "tipo": "paso",
+      "titulo": "La pieza",
+      "que_es": "El documento de pieza sobre el que se dibuja.",
+      "nodos": [
+        {
+          "clave": "crear-pieza",
+          "tipo": "tarea",
+          "titulo": "create_part",
+          "que_es": "Una pieza nueva, o la pieza que ya está activa.",
+          "pasa": [
+            {"actor": "modelo", "texto": "Llama a create_part con la plantilla métrica, inglesa, de chapa o con la ruta de una plantilla; o trabaja sobre la pieza activa."},
+            {"actor": "servidor", "texto": "Busca la plantilla en la carpeta de plantillas de Inventor."},
+            {"actor": "inventor", "texto": "Abre la pieza nueva sin guardar."}
+          ],
+          "sale": "Una pieza activa."
+        },
+        {
+          "clave": "es-pieza",
+          "tipo": "rombo",
+          "titulo": "¿El documento activo es una pieza?",
+          "decide": [
+            {"actor": "servidor", "texto": "Cada herramienta de geometría mira que haya un documento activo y que sea una pieza."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "bocetar"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "crear-pieza",
+              "titulo": "No hay pieza activa",
+              "pasa": [
+                {"actor": "servidor", "texto": "Devuelve el error sin tocar nada."},
+                {"actor": "modelo", "texto": "Crea una pieza o te pide que actives la tuya."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "modelar",
+      "tipo": "paso",
+      "titulo": "Modelar",
+      "que_es": "Bocetos y operaciones, llamada a llamada.",
+      "nodos": [
+        {
+          "clave": "bocetar",
+          "tipo": "tarea",
+          "titulo": "Boceto",
+          "que_es": "Un boceto en un plano XY, XZ o YZ, desplazado o sobre una cara del sólido.",
+          "pasa": [
+            {"actor": "modelo", "texto": "Llama a create_sketch y dibuja con draw_rectangle, draw_circle, draw_line, draw_polygon o draw_closed_profile."},
+            {"actor": "servidor", "texto": "Pasa los milímetros a centímetros y añade las cotas que cada herramienta declara, como el diámetro de un círculo."}
+          ],
+          "sale": "Un boceto con su perfil."
+        },
+        {
+          "clave": "operar",
+          "tipo": "tarea",
+          "titulo": "Operaciones",
+          "que_es": "Lo que da forma al sólido.",
+          "pasa": [
+            {"actor": "modelo", "texto": "Llama a extrude, revolve, hole, hole_linear, fillet, chamfer o circular_pattern; en chapa, a set_sheet_metal_thickness, sheet_metal_face, flange y sheet_metal_cut."},
+            {"actor": "modelo", "texto": "Puede agruparlas con transaction: begin, y después commit o abort, que deshace todo de una vez."},
+            {"actor": "modelo", "texto": "Usa get_parameters, set_parameter y add_parameter para las cotas con nombre, y delete_feature o suppress_feature para quitar operaciones."},
+            {"actor": "inventor", "texto": "Construye cada operación."},
+            {"actor": "servidor", "texto": "Devuelve el nombre de la operación con el volumen, las caras y las aristas del sólido y cuánto cambió el volumen."}
+          ],
+          "detalle": "Lo que ninguna herramienta cubre lo hace el modelo con execute_python, sobre la conexión viva, con las variables guardadas entre llamadas. reload_api vuelve a cargar src/inventor_api.py sin perder la conexión.",
+          "sale": "El sólido tras la operación."
+        },
+        {
+          "clave": "operacion-valida",
+          "tipo": "rombo",
+          "titulo": "¿Ha salido la operación?",
+          "decide": [
+            {"actor": "inventor", "texto": "Construye la operación o la rechaza."},
+            {"actor": "servidor", "texto": "Devuelve el error de Inventor, o el suyo: un plano o un índice que no existe, un taladro que no quita material."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "inspeccionar"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "operar",
+              "titulo": "La operación falla",
+              "pasa": [
+                {"actor": "modelo", "texto": "Lee el error, corrige la llamada o aborta la transacción, y lo intenta otra vez."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "comprobar",
+      "tipo": "paso",
+      "titulo": "Comprobar",
+      "que_es": "Leer la pieza sin cambiarla.",
+      "nodos": [
+        {
+          "clave": "inspeccionar",
+          "tipo": "tarea",
+          "titulo": "Lecturas",
+          "que_es": "Lo que el modelo mira para ubicar caras y aristas y para comprobar el resultado.",
+          "pasa": [
+            {"actor": "modelo", "texto": "Llama a inspect, status, list_features, list_edges, list_faces, find_edge o find_face."},
+            {"actor": "servidor", "texto": "Lee el volumen, la caja envolvente, las operaciones y las caras y aristas en milímetros, sin cambiar el documento."}
+          ],
+          "sale": "El estado de la pieza."
+        },
+        {
+          "clave": "como-pediste",
+          "tipo": "rombo",
+          "titulo": "¿Es la pieza que pediste?",
+          "decide": [
+            {"actor": "modelo", "texto": "Compara las lecturas con tu pedido."},
+            {"actor": "tu", "texto": "Miras la pieza en Inventor y dices si vale."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "pedir-guardar"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "bocetar",
+              "titulo": "Otra pasada",
+              "pasa": [
+                {"actor": "modelo", "texto": "Añade, cambia o quita operaciones hasta que coincide."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
+      "clave": "guardar",
+      "tipo": "paso",
+      "titulo": "Guardar o exportar",
+      "que_es": "Solo si tú lo pides: la pieza puede quedarse abierta sin guardar.",
+      "nodos": [
+        {
+          "clave": "pedir-guardar",
+          "tipo": "rombo",
+          "titulo": "¿Pides guardarla o exportarla?",
+          "decide": [
+            {"actor": "tu", "texto": "Decides si se guarda, se exporta o se queda abierta en Inventor."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "dar-ruta"},
+            {"respuesta": "no", "sigue": "fin"}
+          ]
+        },
+        {
+          "clave": "dar-ruta",
+          "tipo": "tarea",
+          "titulo": "La ruta",
+          "que_es": "El fichero que se escribe.",
+          "pasa": [
+            {"actor": "tu", "texto": "Das la ruta completa y, para exportar, el formato: STEP, STL, SAT o IGES."},
+            {"actor": "modelo", "texto": "Llama a save_document o a export_document con esa ruta; nunca la inventa."}
+          ],
+          "sale": "La ruta y el formato."
+        },
+        {
+          "clave": "ruta-valida",
+          "tipo": "rombo",
+          "titulo": "¿Vale la ruta?",
+          "decide": [
+            {"actor": "servidor", "texto": "Exige una ruta no vacía, la resuelve a su fichero real, a través de uniones, enlaces y nombres cortos, y la rechaza si pasa por una carpeta ACCDocs."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "escribir"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "dar-ruta",
+              "titulo": "Ruta rechazada",
+              "pasa": [
+                {"actor": "servidor", "texto": "Se niega sin escribir nada y dice por qué."},
+                {"actor": "modelo", "texto": "Te pide otra ruta."}
+              ]
+            }}
+          ]
+        },
+        {
+          "clave": "escribir",
+          "tipo": "tarea",
+          "titulo": "Guardar o exportar",
+          "que_es": "El fichero en tu ruta.",
+          "pasa": [
+            {"actor": "servidor", "texto": "save_document guarda como en tu ruta; nunca guarda sobre el fichero abierto."},
+            {"actor": "servidor", "texto": "export_document usa el traductor de Inventor del formato pedido y falla si no está."},
+            {"actor": "inventor", "texto": "Escribe el fichero."}
+          ],
+          "sale": "La ruta del fichero escrito."
+        }
+      ]
+    },
+    {
+      "clave": "fin",
+      "tipo": "fin",
+      "titulo": "Fin"
+    }
+  ]
+}
