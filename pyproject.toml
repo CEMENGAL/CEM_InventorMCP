@@ -1,13 +1,15 @@
 [project]
 name = "inventor-mcp-server"
-version = "0.1.0"
+version = "1.0.0"  # Cemengal: cem_inventor_mcp's (CEMENGAL/CEM_Workspace#71)
 description = "MCP server for Autodesk Inventor parametric modeling"
 requires-python = ">=3.12"
-# Cemengal: mcp pinned as in CEM_AutocadMCP (FastMCP is in mcp since 1.2); the [cli] extra is not used
-# (docs/concepts/upstream-and-fork.md).
+# Cemengal: mcp pinned as in CEM_AutocadMCP, at what cem-mcp-service needs; the [cli] extra is not used
+# (docs/concepts/upstream-and-fork.md). pywin32 is for Inventor's side: the service loads none of it. cem-mcp-service,
+# the shared core, is not on PyPI: it is installed with this project, never declared here (README.md, «Instalar»), and
+# cem_inventor_mcp/__init__.py checks that it is there (CEMENGAL/CEM_Workspace#71).
 dependencies = [
-    "mcp>=1.2,<2",
-    "pywin32>=306",
+    "mcp>=1.26,<2",
+    "pywin32>=306; sys_platform == 'win32'",
 ]
 
 # Cemengal: the test runner, for development only (docs/workflows/test.md)
@@ -18,14 +20,11 @@ dev = ["pytest>=8"]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
-# Only the src package ships; tests/ stays out (include = ["src*"]).
+# Cemengal: the tools' source and the package that serves them ship; tests/ stays out.
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*"]
+include = ["src*", "cem_inventor_mcp*"]
 
 # Cemengal: pytest settings (docs/workflows/test.md)
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[project.scripts]
-inventor-mcp = "src.server:main"

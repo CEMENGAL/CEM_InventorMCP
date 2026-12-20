@@ -1,4 +1,4 @@
-"""A fake Inventor COM tree for the tests: one open part with a 100 x 60 x 10 mm plate body.
+"""Cemengal: a fake Inventor COM tree for the tests: one open part with a 100 x 60 x 10 mm plate body.
 
 Every property assignment and every call of a method that changes Inventor is written to a shared journal, so a
 test can prove that a read changed nothing (docs/decisions/0003). Geometry is in centimetres, as Inventor's COM
@@ -167,4 +167,128 @@ def part_app(journal=None):
     app = Application(journal, ActiveDocument=doc, SoftwareVersion=Fake(journal, DisplayVersion="2024.3"),
                       Documents=Collection(journal, [doc]))
     journal.clear()
+    return app, doc, journal
+
+
+# --- an Inventor that also models -----------------------------------------------------------------------------------
+
+class Made(Fake):
+    """What Inventor hands out while it models: any member asked of it exists. Its label says how it was made, so the
+    journal holds the geometry and the order Inventor received."""
+
+    def __init__(self, journal, label, **attrs):
+        super().__init__(journal, _label=label, **attrs)
+
+    def __getattr__(self, name):
+        if name.startswith("_"):
+            raise AttributeError(name)
+        child = Made(self._journal, f"{self._label}.{name}")
+        object.__setattr__(self, name, child)
+        return child
+
+    def __setattr__(self, key, value):
+        self._journal.append(("set", f"{self._label}.{key}", said(value)))
+        object.__setattr__(self, key, value)
+
+    def __call__(self, *args):
+        given = [said(a) for a in args]
+        self._journal.append(("call", self._label, *given))
+        return Made(self._journal, f"{self._label}({', '.join(str(g) for g in given)})")
+
+
+def said(value):
+    """A call's argument as the journal keeps it: plain data as it is, an object by its label."""
+    if value is None or isinstance(value, (bool, int, float, str)):
+        return value
+    return getattr(value, "_label", None) or getattr(value, "Name", None) or type(value).__name__
+
+
+class Gathered(Made):
+    """An EdgeCollection or an ObjectCollection."""
+
+    def __init__(self, journal, label):
+        super().__init__(journal, label, Count=0)
+
+    def Add(self, item):
+        self._journal.append(("call", f"{self._label}.Add", said(item)))
+        object.__setattr__(self, "Count", self.Count + 1)
+
+
+class TransientObjects(Made):
+    def CreateEdgeCollection(self):
+        return Gathered(self._journal, "EdgeCollection")
+
+    def CreateObjectCollection(self):
+        return Gathered(self._journal, "ObjectCollection")
+
+
+class FeatureBuilder(Made):
+    """comp.Features.<Kind>Features: Add... makes a feature and changes the volume; a hole cuts only towards -Z."""
+
+    def __init__(self, journal, kind, comp):
+        super().__init__(journal, f"{kind}Features", _kind=kind, _comp=comp)
+
+    def __getattr__(self, name):
+        if not name.startswith("Add"):
+            return super().__getattr__(name)
+
+        def add(*args):
+            self._journal.append(("call", f"{self._label}.{name}", *[said(a) for a in args]))
+            features, mass = self._comp.Features, self._comp.MassProperties
+            change = {"Hole": -0.5 if 20994 in args else 0.0, "Cut": -0.25, "Fillet": -0.1, "Chamfer": -0.1}.get(self._kind, 12.5)
+            object.__setattr__(mass, "Volume", mass.Volume + change)
+            label = f"{self._kind}{len(features._items) + 1}"
+            made = Made(self._journal, label, Name=label, Type=83886592, Suppressed=False)
+            features._items.append(made)
+            return made
+
+        return add
+
+
+class ModelFeatures(Features):
+    def __getattr__(self, name):
+        if not name.endswith("Features"):
+            raise AttributeError(name)
+        return FeatureBuilder(self._journal, name.removesuffix("Features"), self._comp)
+
+
+class ModelSketches(Sketches):
+    def Add(self, plane):
+        self._journal.append(("call", "Sketches.Add", said(plane)))
+        label = f"Sketch{len(self._items) + 1}"
+        sketch = Made(self._journal, label, Name=label)
+        self._items.append(sketch)
+        return sketch
+
+
+class WorkPlanes(Collection):
+    def AddByPlaneAndOffset(self, plane, offset):
+        self._journal.append(("call", "WorkPlanes.AddByPlaneAndOffset", said(plane), offset))
+        return Made(self._journal, f"{said(plane)}{offset:+g}cm")
+
+
+class Documents(Collection):
+    def Add(self, kind, template, visible):
+        self._journal.append(("call", "Documents.Add", kind, template, visible))
+        return Made(self._journal, "Document", DisplayName="Pieza2")
+
+
+def modelling_app(templates="", journal=None):
+    """(app, doc, journal): part_app's Inventor, which also takes every sketch, feature, parameter and document tool."""
+    app, doc, journal = part_app(journal)
+    comp = doc.ComponentDefinition
+    put = object.__setattr__
+    put(comp, "Features", ModelFeatures(journal, comp.Features._items, _comp=comp))
+    sketches = [Made(journal, s.Name, Name=s.Name) for s in comp.Sketches._items]
+    put(comp, "Sketches", ModelSketches(journal, sketches))
+    put(comp, "WorkPlanes", WorkPlanes(journal, comp.WorkPlanes._items))
+    put(comp, "ActiveSheetMetalStyle", Made(journal, "SheetMetalStyle", Name="Default_mm", Thickness="0.8 mm"))
+    put(comp.Parameters, "UserParameters", Made(journal, "UserParameters"))
+    put(app, "Documents", Documents(journal, [doc]))
+    put(app, "TransientGeometry", Made(journal, "TG"))
+    put(app, "TransientObjects", TransientObjects(journal, "TransientObjects"))
+    put(app, "TransactionManager", Made(journal, "TransactionManager"))
+    put(app, "FileLocations", Fake(journal, TemplatesPath=str(templates)))
+    put(app, "ApplicationAddIns", Collection(journal, [
+        Made(journal, f"{kind} translator", DisplayName=f"Autodesk Inventor {kind} Translator") for kind in ("STEP", "STL", "SAT", "IGES")]))
     return app, doc, journal

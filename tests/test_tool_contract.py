@@ -1,26 +1,14 @@
-"""The server lists every upstream tool once, and each has a description (docs/modules/server.md)."""
-import asyncio
+"""What each tool tells a model about itself (docs/modules/server.md). The whole catalogue is in test_parity.py, and the
+roles in test_roles.py."""
+import json
+from pathlib import Path
 
+from cem_inventor_mcp.tools import ALL_TOOLS
 from src import server
-
-UPSTREAM_TOOLS = {
-    "execute_python", "reload_api", "inspect", "list_edges", "list_faces", "transaction", "connect", "status",
-    "create_part", "save_document", "export_document", "create_sketch", "draw_rectangle", "draw_circle",
-    "draw_line", "draw_polygon", "draw_closed_profile", "extrude", "revolve", "fillet", "chamfer", "hole",
-    "hole_linear", "circular_pattern", "get_parameters", "set_parameter", "add_parameter",
-    "set_sheet_metal_thickness", "sheet_metal_face", "flange", "sheet_metal_cut", "find_edge", "find_face",
-    "list_features", "delete_feature", "suppress_feature",
-}
 
 
 def tools():
-    return asyncio.run(server.mcp.list_tools())
-
-
-def test_every_upstream_tool_is_listed_once():
-    names = [t.name for t in tools()]
-    assert len(names) == len(set(names))
-    assert set(names) == UPSTREAM_TOOLS
+    return [tool.definition() for tool in ALL_TOOLS]
 
 
 def test_every_tool_has_a_description():
@@ -37,10 +25,14 @@ def test_server_is_named_after_its_repo():
     assert server.mcp.name == "cem-inventormcp"
 
 
-def test_mcp_json_entry_is_named_after_its_repo_with_local():
-    import json
-    from pathlib import Path
-
+def test_mcp_json_declares_the_three_ways_to_use_it():
+    """This computer with no account, this computer's own service, and the server's (CEMENGAL/CEM_Workspace#71)."""
     entries = json.loads((Path(__file__).resolve().parents[1] / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
-    assert "cem-inventormcp-local" in entries
-    assert "inventor-mcp" not in entries
+    ours = {name: entry for name, entry in entries.items() if "inventormcp" in name}
+    python = {"type": "stdio", "command": ".venv/Scripts/python.exe"}
+    assert ours == {
+        "cem-inventormcp-default": {**python, "args": ["-P", "-m", "cem_inventor_mcp"]},
+        "cem-inventormcp-local": {**python, "args": ["-P", "-m", "cem_inventor_mcp", "--transport", "bridge"],
+                                  "env": {"CEM_INVENTORMCP_HUB_URL": "http://localhost:7448/inventor/mcp"}},
+        "cem-inventormcp": {**python, "args": ["-P", "-m", "cem_inventor_mcp", "--transport", "bridge"]},
+    }

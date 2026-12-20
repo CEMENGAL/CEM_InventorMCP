@@ -18,9 +18,7 @@ The MCP server has power tools that replace ad-hoc console scripts:
 - **`execute_python(code)`** — runs Python against live `inv`/`app`/`doc`/`comp`/`body`/`tg`
   objects with a persistent namespace and auto-connect. Use this instead of
   `python -c "..."` console scripts with 10 lines of import boilerplate.
-- **`reload_api()`** — hot-reloads `inventor_api.py` after editing it. No Claude Code
-  restart needed (new TOOL schemas still need a restart; new wrapper METHODS don't —
-  call them via `execute_python`).
+  It needs the CEM role admin. <!-- Cemengal: CEMENGAL/CEM_Workspace#71; reload_api is gone -->
 - **`inspect()`** — one-call part snapshot (features, volume, bbox, sketches).
 - **`list_edges(min_length=...)` / `list_faces(min_area=...)`** — compact topology
   tables; no more hand-written vertex-iteration loops.

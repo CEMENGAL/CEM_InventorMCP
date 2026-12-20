@@ -1,0 +1,2594 @@
+{
+ "reads": [
+  {
+   "tool": "status",
+   "arguments": {},
+   "error": false,
+   "text": "Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  },
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "status",
+   "arguments": {},
+   "error": false,
+   "text": "{\n  \"name\": \"Pieza1\",\n  \"full_path\": \"\",\n  \"type\": \"12290\",\n  \"sketches_count\": 2,\n  \"features_count\": 2,\n  \"bodies_count\": 1,\n  \"edges_count\": 12,\n  \"faces_count\": 6\n}",
+   "inventor": []
+  },
+  {
+   "tool": "inspect",
+   "arguments": {},
+   "error": false,
+   "text": "{\n \"document\": \"Pieza1\",\n \"volume_mm3\": 60000,\n \"bbox_mm\": {\n  \"x\": [\n   -50.0,\n   50.0\n  ],\n  \"y\": [\n   -30.0,\n   30.0\n  ],\n  \"z\": [\n   0.0,\n   10.0\n  ]\n },\n \"faces\": 6,\n \"edges\": 12,\n \"features\": [\n  \"[1] Extrusion1\",\n  \"[2] Hole1\"\n ],\n \"sketches\": [\n  \"Sketch1\",\n  \"Sketch2\"\n ],\n \"sheet_metal_thickness\": \"0.8 mm\"\n}",
+   "inventor": []
+  },
+  {
+   "tool": "list_edges",
+   "arguments": {},
+   "error": false,
+   "text": "[1] L=100.0 mid=(0.0,-30.0,0.0)\n[2] L=100.0 mid=(0.0,30.0,0.0)\n[3] L=100.0 mid=(0.0,-30.0,10.0)\n[4] L=100.0 mid=(0.0,30.0,10.0)\n[5] L=60.0 mid=(-50.0,0.0,0.0)\n[6] L=60.0 mid=(50.0,0.0,0.0)\n[7] L=60.0 mid=(-50.0,0.0,10.0)\n[8] L=60.0 mid=(50.0,0.0,10.0)\n[9] L=10.0 mid=(-50.0,-30.0,5.0)\n[10] L=10.0 mid=(50.0,-30.0,5.0)\n[11] L=10.0 mid=(-50.0,30.0,5.0)\n[12] L=10.0 mid=(50.0,30.0,5.0)",
+   "inventor": []
+  },
+  {
+   "tool": "list_edges",
+   "arguments": {
+    "min_length": 50,
+    "max_count": 3
+   },
+   "error": false,
+   "text": "[1] L=100.0 mid=(0.0,-30.0,0.0)\n[2] L=100.0 mid=(0.0,30.0,0.0)\n[3] L=100.0 mid=(0.0,-30.0,10.0)\n... truncated at 3",
+   "inventor": []
+  },
+  {
+   "tool": "list_edges",
+   "arguments": {
+    "min_length": 900
+   },
+   "error": false,
+   "text": "(no edges match)",
+   "inventor": []
+  },
+  {
+   "tool": "list_faces",
+   "arguments": {},
+   "error": false,
+   "text": "[1] Plane A=6000 c=(0.0,0.0,10.0)\n[2] Plane A=6000 c=(0.0,0.0,0.0)\n[3] Plane A=600 c=(-50.0,0.0,5.0)\n[4] Plane A=600 c=(50.0,0.0,5.0)\n[5] Plane A=1000 c=(0.0,-30.0,5.0)\n[6] Plane A=1000 c=(0.0,30.0,5.0)",
+   "inventor": []
+  },
+  {
+   "tool": "list_faces",
+   "arguments": {
+    "min_area": 2000
+   },
+   "error": false,
+   "text": "[1] Plane A=6000 c=(0.0,0.0,10.0)\n[2] Plane A=6000 c=(0.0,0.0,0.0)",
+   "inventor": []
+  },
+  {
+   "tool": "list_features",
+   "arguments": {},
+   "error": false,
+   "text": "[\n  {\n    \"index\": 1,\n    \"name\": \"Extrusion1\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 2,\n    \"name\": \"Hole1\",\n    \"type\": \"83907072\",\n    \"suppressed\": false\n  }\n]",
+   "inventor": []
+  },
+  {
+   "tool": "get_parameters",
+   "arguments": {},
+   "error": false,
+   "text": "[\n  {\n    \"name\": \"d0\",\n    \"value\": 1.0,\n    \"expression\": \"10 mm\",\n    \"unit\": \"mm\"\n  },\n  {\n    \"name\": \"d1\",\n    \"value\": 0.8,\n    \"expression\": \"8 mm\",\n    \"unit\": \"mm\"\n  }\n]",
+   "inventor": []
+  },
+  {
+   "tool": "find_edge",
+   "arguments": {
+    "x": 0,
+    "y": -30,
+    "z": 0,
+    "use_x": true,
+    "use_y": true,
+    "use_z": true
+   },
+   "error": false,
+   "text": "Edge 1",
+   "inventor": []
+  },
+  {
+   "tool": "find_edge",
+   "arguments": {
+    "x": 77,
+    "use_x": true
+   },
+   "error": true,
+   "text": "Error executing tool find_edge: No edge found matching midpoint (x=77.0) tol=0.1mm",
+   "inventor": []
+  },
+  {
+   "tool": "find_face",
+   "arguments": {
+    "z": 10,
+    "use_z": true
+   },
+   "error": false,
+   "text": "Face 1",
+   "inventor": []
+  },
+  {
+   "tool": "find_face",
+   "arguments": {
+    "z": 10,
+    "use_z": true,
+    "min_area": 99999
+   },
+   "error": true,
+   "text": "Error executing tool find_face: No face matching centroid (z=10.0) area≥99999.0 tol=0.5mm",
+   "inventor": []
+  }
+ ],
+ "sketches": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {},
+   "error": false,
+   "text": "Sketch created on XY plane (Sketch3)",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ]
+   ]
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "plane": "xz",
+    "offset": 25
+   },
+   "error": false,
+   "text": "Sketch created on XZ+25mm offset plane (Sketch4)",
+   "inventor": [
+    [
+     "call",
+     "WorkPlanes.AddByPlaneAndOffset",
+     "XZ",
+     2.5
+    ],
+    [
+     "set",
+     "XZ+2.5cm.Visible",
+     false
+    ],
+    [
+     "call",
+     "Sketches.Add",
+     "XZ+2.5cm"
+    ]
+   ]
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "plane": "YZ",
+    "offset": -2.5
+   },
+   "error": false,
+   "text": "Sketch created on YZ-2.5mm offset plane (Sketch5)",
+   "inventor": [
+    [
+     "call",
+     "WorkPlanes.AddByPlaneAndOffset",
+     "YZ",
+     -0.25
+    ],
+    [
+     "set",
+     "YZ-0.25cm.Visible",
+     false
+    ],
+    [
+     "call",
+     "Sketches.Add",
+     "YZ-0.25cm"
+    ]
+   ]
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "face_index": 1
+   },
+   "error": false,
+   "text": "Sketch created on face 1 (Sketch6)",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "Face"
+    ]
+   ]
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "face_index": 99
+   },
+   "error": true,
+   "text": "Error executing tool create_sketch: face_index=99 out of range. Body has 6 faces.",
+   "inventor": []
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "plane": "AB"
+   },
+   "error": true,
+   "text": "Error executing tool create_sketch: Unknown plane: AB. Use XY, XZ, or YZ.",
+   "inventor": []
+  },
+  {
+   "tool": "draw_rectangle",
+   "arguments": {},
+   "error": false,
+   "text": "Rectangle 100x50mm at (0,0)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -5.0,
+     -2.5
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     5.0,
+     2.5
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddAsTwoPointRectangle",
+     "TG.CreatePoint2d(-5.0, -2.5)",
+     "TG.CreatePoint2d(5.0, 2.5)"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_rectangle",
+   "arguments": {
+    "x": 10,
+    "y": -5,
+    "width": 33.3,
+    "height": 7,
+    "sketch_index": 1
+   },
+   "error": false,
+   "text": "Rectangle 33.3x7.0mm at (10.0,-5.0)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -0.6649999999999998,
+     -0.85
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.665,
+     -0.15000000000000002
+    ],
+    [
+     "call",
+     "Sketch1.SketchLines.AddAsTwoPointRectangle",
+     "TG.CreatePoint2d(-0.6649999999999998, -0.85)",
+     "TG.CreatePoint2d(2.665, -0.15000000000000002)"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_circle",
+   "arguments": {},
+   "error": false,
+   "text": "Circle D=50mm at (0,0)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch6.SketchCircles.AddByCenterRadius",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     2.5
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.0,
+     1.5
+    ],
+    [
+     "call",
+     "Sketch6.DimensionConstraints.AddDiameter",
+     "Sketch6.SketchCircles.AddByCenterRadius(TG.CreatePoint2d(0.0, 0.0), 2.5)",
+     "TG.CreatePoint2d(2.0, 1.5)"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_circle",
+   "arguments": {
+    "x": 1,
+    "y": 2,
+    "diameter": 80,
+    "construction": true
+   },
+   "error": false,
+   "text": "Circle D=80.0mm at (1.0,2.0) [construction]",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.1,
+     0.2
+    ],
+    [
+     "call",
+     "Sketch6.SketchCircles.AddByCenterRadius",
+     "TG.CreatePoint2d(0.1, 0.2)",
+     4.0
+    ],
+    [
+     "set",
+     "Sketch6.SketchCircles.AddByCenterRadius(TG.CreatePoint2d(0.1, 0.2), 4.0).Construction",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     3.3000000000000003,
+     2.6
+    ],
+    [
+     "call",
+     "Sketch6.DimensionConstraints.AddDiameter",
+     "Sketch6.SketchCircles.AddByCenterRadius(TG.CreatePoint2d(0.1, 0.2), 4.0)",
+     "TG.CreatePoint2d(3.3000000000000003, 2.6)"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_line",
+   "arguments": {},
+   "error": false,
+   "text": "Line from (0,0) to (100,0)mm",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     10.0,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     "TG.CreatePoint2d(10.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_line",
+   "arguments": {
+    "x1": 1,
+    "y1": 2,
+    "x2": 3,
+    "y2": 4,
+    "construction": true
+   },
+   "error": false,
+   "text": "Line from (1.0,2.0) to (3.0,4.0)mm [construction]",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.1,
+     0.2
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.3,
+     0.4
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.1, 0.2)",
+     "TG.CreatePoint2d(0.3, 0.4)"
+    ],
+    [
+     "set",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.1, 0.2), TG.CreatePoint2d(0.3, 0.4)).Construction",
+     true
+    ]
+   ]
+  },
+  {
+   "tool": "draw_polygon",
+   "arguments": {},
+   "error": false,
+   "text": "Polygon 6 sides, R=25mm at (0,0)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     1.5308084989341916e-16,
+     -2.5
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.1650635094610964,
+     -1.25
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.165063509461097,
+     1.2499999999999996
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     1.5308084989341916e-16,
+     2.5
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -2.1650635094610964,
+     1.2500000000000009
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -2.1650635094610964,
+     -1.2500000000000002
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(1.5308084989341916e-16, -2.5)",
+     "TG.CreatePoint2d(2.1650635094610964, -1.25)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).EndSketchPoint",
+     "TG.CreatePoint2d(2.165063509461097, 1.2499999999999996)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).EndSketchPoint, TG.CreatePoint2d(2.165063509461097, 1.2499999999999996)).EndSketchPoint",
+     "TG.CreatePoint2d(1.5308084989341916e-16, 2.5)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).EndSketchPoint, TG.CreatePoint2d(2.165063509461097, 1.2499999999999996)).EndSketchPoint, TG.CreatePoint2d(1.5308084989341916e-16, 2.5)).EndSketchPoint",
+     "TG.CreatePoint2d(-2.1650635094610964, 1.2500000000000009)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).EndSketchPoint, TG.CreatePoint2d(2.165063509461097, 1.2499999999999996)).EndSketchPoint, TG.CreatePoint2d(1.5308084989341916e-16, 2.5)).EndSketchPoint, TG.CreatePoint2d(-2.1650635094610964, 1.2500000000000009)).EndSketchPoint",
+     "TG.CreatePoint2d(-2.1650635094610964, -1.2500000000000002)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).EndSketchPoint, TG.CreatePoint2d(2.165063509461097, 1.2499999999999996)).EndSketchPoint, TG.CreatePoint2d(1.5308084989341916e-16, 2.5)).EndSketchPoint, TG.CreatePoint2d(-2.1650635094610964, 1.2500000000000009)).EndSketchPoint, TG.CreatePoint2d(-2.1650635094610964, -1.2500000000000002)).EndSketchPoint",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(1.5308084989341916e-16, -2.5), TG.CreatePoint2d(2.1650635094610964, -1.25)).StartSketchPoint"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_polygon",
+   "arguments": {
+    "x": 5,
+    "y": 5,
+    "radius": 10,
+    "sides": 3
+   },
+   "error": false,
+   "text": "Polygon 3 sides, R=10.0mm at (5.0,5.0)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.5000000000000001,
+     -0.5
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     1.3660254037844388,
+     0.9999999999999998
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -0.3660254037844385,
+     1.0000000000000004
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.5000000000000001, -0.5)",
+     "TG.CreatePoint2d(1.3660254037844388, 0.9999999999999998)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.5000000000000001, -0.5), TG.CreatePoint2d(1.3660254037844388, 0.9999999999999998)).EndSketchPoint",
+     "TG.CreatePoint2d(-0.3660254037844385, 1.0000000000000004)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.5000000000000001, -0.5), TG.CreatePoint2d(1.3660254037844388, 0.9999999999999998)).EndSketchPoint, TG.CreatePoint2d(-0.3660254037844385, 1.0000000000000004)).EndSketchPoint",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.5000000000000001, -0.5), TG.CreatePoint2d(1.3660254037844388, 0.9999999999999998)).StartSketchPoint"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_closed_profile",
+   "arguments": {
+    "points": "[[0,0],[50,0],[25,40]]"
+   },
+   "error": false,
+   "text": "Closed profile with 3 points (3 lines)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     5.0,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     "TG.CreatePoint2d(5.0, 0.0)"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.5,
+     4.0
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(5.0, 0.0)).EndSketchPoint",
+     "TG.CreatePoint2d(2.5, 4.0)"
+    ],
+    [
+     "call",
+     "Sketch6.SketchLines.AddByTwoPoints",
+     "Sketch6.SketchLines.AddByTwoPoints(Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(5.0, 0.0)).EndSketchPoint, TG.CreatePoint2d(2.5, 4.0)).EndSketchPoint",
+     "Sketch6.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(5.0, 0.0)).StartSketchPoint"
+    ]
+   ]
+  },
+  {
+   "tool": "draw_closed_profile",
+   "arguments": {
+    "points": "[[0,0],[50,0]]"
+   },
+   "error": true,
+   "text": "Error executing tool draw_closed_profile: Need at least 3 points for a closed profile",
+   "inventor": []
+  },
+  {
+   "tool": "draw_closed_profile",
+   "arguments": {
+    "points": "not json"
+   },
+   "error": true,
+   "text": "Error executing tool draw_closed_profile: Expecting value: line 1 column 1 (char 0)",
+   "inventor": []
+  }
+ ],
+ "features": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "extrude",
+   "arguments": {},
+   "error": false,
+   "text": "Extrude 10mm positive (join): Extrude3 | V 72500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "ExtrudeFeatures.AddByDistanceExtent",
+     "Sketch2.Profiles.AddForSolid()",
+     1.0,
+     20993,
+     20481
+    ]
+   ]
+  },
+  {
+   "tool": "extrude",
+   "arguments": {
+    "distance": 12.5,
+    "direction": "symmetric",
+    "operation": "cut",
+    "sketch_index": 1
+   },
+   "error": false,
+   "text": "Extrude 12.5mm symmetric (cut): Extrude4 | V 85000 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch1.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "ExtrudeFeatures.AddByDistanceExtent",
+     "Sketch1.Profiles.AddForSolid()",
+     1.25,
+     20995,
+     20482
+    ]
+   ]
+  },
+  {
+   "tool": "extrude",
+   "arguments": {
+    "extent_type": "all",
+    "direction": "negative",
+    "operation": "new"
+   },
+   "error": false,
+   "text": "Extrude through-all negative (new): Extrude5 | V 97500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "ExtrudeFeatures.AddByThroughAllExtent",
+     "Sketch2.Profiles.AddForSolid()",
+     20994,
+     20485
+    ]
+   ]
+  },
+  {
+   "tool": "revolve",
+   "arguments": {},
+   "error": false,
+   "text": "Revolve 360° around Y work axis (join) | V 110000 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "RevolveFeatures.AddFull",
+     "Sketch2.Profiles.AddForSolid()",
+     "Y",
+     20481
+    ]
+   ]
+  },
+  {
+   "tool": "revolve",
+   "arguments": {
+    "angle": 90,
+    "axis": "X",
+    "operation": "cut"
+   },
+   "error": false,
+   "text": "Revolve 90.0° around X work axis (cut) | V 122500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "RevolveFeatures.AddByAngle",
+     "Sketch2.Profiles.AddForSolid()",
+     "X",
+     1.5707963267948966,
+     20993,
+     20482
+    ]
+   ]
+  },
+  {
+   "tool": "revolve",
+   "arguments": {
+    "axis": "Q"
+   },
+   "error": false,
+   "text": "Revolve 360° around sketch line 1 (join) | V 135000 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "Sketch2.SketchLines.Item",
+     1
+    ],
+    [
+     "call",
+     "RevolveFeatures.AddFull",
+     "Sketch2.Profiles.AddForSolid()",
+     "Sketch2.SketchLines.Item(1)",
+     20481
+    ]
+   ]
+  },
+  {
+   "tool": "fillet",
+   "arguments": {},
+   "error": false,
+   "text": "Fillet R=2mm on 1 edge(s) | V 134900 (-100 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "FilletFeatures.CreateFilletDefinition"
+    ],
+    [
+     "call",
+     "FilletFeatures.CreateFilletDefinition().AddConstantRadiusEdgeSet",
+     "EdgeCollection",
+     0.2
+    ],
+    [
+     "call",
+     "FilletFeatures.Add",
+     "FilletFeatures.CreateFilletDefinition()"
+    ]
+   ]
+  },
+  {
+   "tool": "fillet",
+   "arguments": {
+    "radius": 1.5,
+    "edge_indices": "1, 2,3"
+   },
+   "error": false,
+   "text": "Fillet R=1.5mm on 3 edge(s) | V 134800 (-100 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "FilletFeatures.CreateFilletDefinition"
+    ],
+    [
+     "call",
+     "FilletFeatures.CreateFilletDefinition().AddConstantRadiusEdgeSet",
+     "EdgeCollection",
+     0.15
+    ],
+    [
+     "call",
+     "FilletFeatures.Add",
+     "FilletFeatures.CreateFilletDefinition()"
+    ]
+   ]
+  },
+  {
+   "tool": "fillet",
+   "arguments": {
+    "edge_indices": "a"
+   },
+   "error": true,
+   "text": "Error executing tool fillet: invalid literal for int() with base 10: 'a'",
+   "inventor": []
+  },
+  {
+   "tool": "chamfer",
+   "arguments": {},
+   "error": false,
+   "text": "Chamfer 2mm on 1 edge(s) | V 134700 (-100 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "ChamferFeatures.AddUsingDistance",
+     "EdgeCollection",
+     0.2
+    ]
+   ]
+  },
+  {
+   "tool": "chamfer",
+   "arguments": {
+    "distance": 0.5,
+    "edge_indices": "4,5"
+   },
+   "error": false,
+   "text": "Chamfer 0.5mm on 2 edge(s) | V 134600 (-100 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "ChamferFeatures.AddUsingDistance",
+     "EdgeCollection",
+     0.05
+    ]
+   ]
+  },
+  {
+   "tool": "hole",
+   "arguments": {},
+   "error": false,
+   "text": "Hole drilled D=10mm through-all at (0,0): Hole13 | V 134100 (-500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch3.SketchPoints.Add",
+     "TG.CreatePoint2d(0.0, 0.0)"
+    ],
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Sketch3.SketchPoints.Add(TG.CreatePoint2d(0.0, 0.0))"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateSketchPlacementDefinition",
+     "ObjectCollection"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByThroughAllExtent",
+     "HoleFeatures.CreateSketchPlacementDefinition(ObjectCollection)",
+     1.0,
+     20994
+    ]
+   ]
+  },
+  {
+   "tool": "hole",
+   "arguments": {
+    "x": 25,
+    "diameter": 8,
+    "tapped": true
+   },
+   "error": false,
+   "text": "Hole M8 tapped (pitch 1.25mm, 6H) through-all at (25.0,0): Hole14 | V 133600 (-500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.5,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch4.SketchPoints.Add",
+     "TG.CreatePoint2d(2.5, 0.0)"
+    ],
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Sketch4.SketchPoints.Add(TG.CreatePoint2d(2.5, 0.0))"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateSketchPlacementDefinition",
+     "ObjectCollection"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateTapInfo",
+     true,
+     "ISO Metric profile",
+     "M8x1.25",
+     "6H",
+     true
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByThroughAllExtent",
+     "HoleFeatures.CreateSketchPlacementDefinition(ObjectCollection)",
+     "HoleFeatures.CreateTapInfo(True, ISO Metric profile, M8x1.25, 6H, True)",
+     20994
+    ],
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     2.5,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch5.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     "TG.CreatePoint2d(2.5, 0.0)"
+    ],
+    [
+     "set",
+     "Sketch5.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(2.5, 0.0)).Construction",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     1.25,
+     -1.5
+    ],
+    [
+     "call",
+     "Sketch5.DimensionConstraints.AddTwoPointDistance",
+     "Sketch5.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(2.5, 0.0)).StartSketchPoint",
+     "Sketch5.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(2.5, 0.0)).EndSketchPoint",
+     19201,
+     "TG.CreatePoint2d(1.25, -1.5)"
+    ]
+   ]
+  },
+  {
+   "tool": "hole",
+   "arguments": {
+    "y": -10,
+    "depth": 6
+   },
+   "error": false,
+   "text": "Hole drilled D=10mm 6.0mm deep at (0,-10.0): Hole15 | V 133100 (-500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     -1.0
+    ],
+    [
+     "call",
+     "Sketch6.SketchPoints.Add",
+     "TG.CreatePoint2d(0.0, -1.0)"
+    ],
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Sketch6.SketchPoints.Add(TG.CreatePoint2d(0.0, -1.0))"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateSketchPlacementDefinition",
+     "ObjectCollection"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByDistanceExtent",
+     "HoleFeatures.CreateSketchPlacementDefinition(ObjectCollection)",
+     1.0,
+     0.6,
+     20994
+    ],
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     -1.0
+    ],
+    [
+     "call",
+     "Sketch7.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     "TG.CreatePoint2d(0.0, -1.0)"
+    ],
+    [
+     "set",
+     "Sketch7.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.0, -1.0)).Construction",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     -1.5,
+     -0.5
+    ],
+    [
+     "call",
+     "Sketch7.DimensionConstraints.AddTwoPointDistance",
+     "Sketch7.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.0, -1.0)).StartSketchPoint",
+     "Sketch7.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.0, -1.0)).EndSketchPoint",
+     19202,
+     "TG.CreatePoint2d(-1.5, -0.5)"
+    ]
+   ]
+  },
+  {
+   "tool": "hole",
+   "arguments": {
+    "x": 3,
+    "y": 4,
+    "diameter": 16,
+    "tapped": true,
+    "pitch": 1.5,
+    "depth": 20
+   },
+   "error": false,
+   "text": "Hole M16 tapped (pitch 1.5mm, 6H) 20.0mm deep at (3.0,4.0): Hole16 | V 132600 (-500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.3,
+     0.4
+    ],
+    [
+     "call",
+     "Sketch8.SketchPoints.Add",
+     "TG.CreatePoint2d(0.3, 0.4)"
+    ],
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Sketch8.SketchPoints.Add(TG.CreatePoint2d(0.3, 0.4))"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateSketchPlacementDefinition",
+     "ObjectCollection"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateTapInfo",
+     true,
+     "ISO Metric profile",
+     "M16x1.5",
+     "6H",
+     true
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByDistanceExtent",
+     "HoleFeatures.CreateSketchPlacementDefinition(ObjectCollection)",
+     "HoleFeatures.CreateTapInfo(True, ISO Metric profile, M16x1.5, 6H, True)",
+     2.0,
+     20994
+    ],
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.3,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch9.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.0, 0.0)",
+     "TG.CreatePoint2d(0.3, 0.0)"
+    ],
+    [
+     "set",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.3, 0.0)).Construction",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.3,
+     0.0
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.3,
+     0.4
+    ],
+    [
+     "call",
+     "Sketch9.SketchLines.AddByTwoPoints",
+     "TG.CreatePoint2d(0.3, 0.0)",
+     "TG.CreatePoint2d(0.3, 0.4)"
+    ],
+    [
+     "set",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.3, 0.0), TG.CreatePoint2d(0.3, 0.4)).Construction",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.15,
+     -1.5
+    ],
+    [
+     "call",
+     "Sketch9.DimensionConstraints.AddTwoPointDistance",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.3, 0.0)).StartSketchPoint",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.0, 0.0), TG.CreatePoint2d(0.3, 0.0)).EndSketchPoint",
+     19201,
+     "TG.CreatePoint2d(0.15, -1.5)"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     1.8,
+     0.2
+    ],
+    [
+     "call",
+     "Sketch9.DimensionConstraints.AddTwoPointDistance",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.3, 0.0), TG.CreatePoint2d(0.3, 0.4)).StartSketchPoint",
+     "Sketch9.SketchLines.AddByTwoPoints(TG.CreatePoint2d(0.3, 0.0), TG.CreatePoint2d(0.3, 0.4)).EndSketchPoint",
+     19202,
+     "TG.CreatePoint2d(1.8, 0.2)"
+    ]
+   ]
+  },
+  {
+   "tool": "hole",
+   "arguments": {
+    "diameter": 7,
+    "tapped": true
+   },
+   "error": true,
+   "text": "Error executing tool hole: No standard coarse pitch for M7. Pass pitch= explicitly.",
+   "inventor": [
+    [
+     "call",
+     "Sketches.Add",
+     "XY"
+    ],
+    [
+     "call",
+     "TG.CreatePoint2d",
+     0.0,
+     0.0
+    ],
+    [
+     "call",
+     "Sketch10.SketchPoints.Add",
+     "TG.CreatePoint2d(0.0, 0.0)"
+    ],
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Sketch10.SketchPoints.Add(TG.CreatePoint2d(0.0, 0.0))"
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateSketchPlacementDefinition",
+     "ObjectCollection"
+    ]
+   ]
+  },
+  {
+   "tool": "list_features",
+   "arguments": {},
+   "error": false,
+   "text": "[\n  {\n    \"index\": 1,\n    \"name\": \"Extrusion1\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 2,\n    \"name\": \"Hole1\",\n    \"type\": \"83907072\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 3,\n    \"name\": \"Extrude3\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 4,\n    \"name\": \"Extrude4\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 5,\n    \"name\": \"Extrude5\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 6,\n    \"name\": \"Revolve6\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 7,\n    \"name\": \"Revolve7\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 8,\n    \"name\": \"Revolve8\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 9,\n    \"name\": \"Fillet9\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 10,\n    \"name\": \"Fillet10\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 11,\n    \"name\": \"Chamfer11\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 12,\n    \"name\": \"Chamfer12\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 13,\n    \"name\": \"Hole13\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 14,\n    \"name\": \"Hole14\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 15,\n    \"name\": \"Hole15\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  },\n  {\n    \"index\": 16,\n    \"name\": \"Hole16\",\n    \"type\": \"83886592\",\n    \"suppressed\": false\n  }\n]",
+   "inventor": []
+  },
+  {
+   "tool": "circular_pattern",
+   "arguments": {
+    "feature_index": 2
+   },
+   "error": false,
+   "text": "Circular pattern: 8x 'Hole1' around Z-axis, 360 deg: CircularPattern17",
+   "inventor": [
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Hole1"
+    ],
+    [
+     "call",
+     "CircularPatternFeatures.Add",
+     "ObjectCollection",
+     "Z",
+     true,
+     8,
+     6.283185307179586,
+     true,
+     47363
+    ]
+   ]
+  },
+  {
+   "tool": "circular_pattern",
+   "arguments": {
+    "feature_index": 1,
+    "count": 3,
+    "angle": 180,
+    "axis": "x"
+   },
+   "error": false,
+   "text": "Circular pattern: 3x 'Extrusion1' around X-axis, 180.0 deg: CircularPattern18",
+   "inventor": [
+    [
+     "call",
+     "ObjectCollection.Add",
+     "Extrusion1"
+    ],
+    [
+     "call",
+     "CircularPatternFeatures.Add",
+     "ObjectCollection",
+     "X",
+     true,
+     3,
+     3.141592653589793,
+     true,
+     47363
+    ]
+   ]
+  }
+ ],
+ "holes from edges": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "hole_linear",
+   "arguments": {
+    "face_axis": "z",
+    "face_value": 10,
+    "ref1_axis": "x",
+    "ref1_value": -50,
+    "dist1": 8,
+    "ref2_axis": "y",
+    "ref2_value": 30,
+    "dist2": 9
+   },
+   "error": false,
+   "text": "Hole D=5.5mm through-all on z=10.0 (8.0mm from x=-50.0, 9.0mm from y=30.0): Hole4 | V 59500 (-500 mm³)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint",
+     -4.2,
+     2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(-4.2, 2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByThroughAllExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(-4.2, 2.1, 1.0))",
+     0.55,
+     20993
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "Hole3.Delete"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "TG.CreatePoint",
+     -4.2,
+     2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(-4.2, 2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByThroughAllExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(-4.2, 2.1, 1.0))",
+     0.55,
+     20994
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "hole_linear",
+   "arguments": {
+    "face_axis": "z",
+    "face_value": 10,
+    "ref1_axis": "x",
+    "ref1_value": 50,
+    "dist1": 8,
+    "ref2_axis": "y",
+    "ref2_value": -30,
+    "dist2": 9,
+    "diameter": 5,
+    "tapped": true,
+    "depth": 8
+   },
+   "error": false,
+   "text": "Hole M5 tapped 8.0mm deep on z=10.0 (8.0mm from x=50.0, 9.0mm from y=-30.0): Hole6 | V 59000 (-500 mm³)",
+   "inventor": [
+    [
+     "call",
+     "HoleFeatures.CreateTapInfo",
+     true,
+     "ISO Metric profile",
+     "M5x0.8",
+     "6H",
+     true
+    ],
+    [
+     "call",
+     "TG.CreatePoint",
+     4.2,
+     -2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(4.2, -2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByDistanceExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(4.2, -2.1, 1.0))",
+     "HoleFeatures.CreateTapInfo(True, ISO Metric profile, M5x0.8, 6H, True)",
+     0.8,
+     20993
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "Hole5.Delete"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "TG.CreatePoint",
+     4.2,
+     -2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(4.2, -2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddDrilledByDistanceExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(4.2, -2.1, 1.0))",
+     "HoleFeatures.CreateTapInfo(True, ISO Metric profile, M5x0.8, 6H, True)",
+     0.8,
+     20994
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "hole_linear",
+   "arguments": {
+    "face_axis": "z",
+    "face_value": 10,
+    "ref1_axis": "x",
+    "ref1_value": -50,
+    "dist1": 8,
+    "ref2_axis": "y",
+    "ref2_value": 30,
+    "dist2": 9,
+    "cbore_diameter": 10,
+    "cbore_depth": 5.5
+   },
+   "error": false,
+   "text": "Hole D=5.5mm 0mm deep, cbore Ø10.0x5.5 on z=10.0 (8.0mm from x=-50.0, 9.0mm from y=30.0): Hole8 | V 58500 (-500 mm³)",
+   "inventor": [
+    [
+     "call",
+     "TG.CreatePoint",
+     -4.2,
+     2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(-4.2, 2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddCBoreByDistanceExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(-4.2, 2.1, 1.0))",
+     0.55,
+     10.0,
+     20993,
+     1.0,
+     0.55
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "Hole7.Delete"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ],
+    [
+     "call",
+     "TG.CreatePoint",
+     -4.2,
+     2.1,
+     1.0
+    ],
+    [
+     "call",
+     "HoleFeatures.CreateLinearPlacementDefinition",
+     "Face",
+     "Edge",
+     0.8,
+     "Edge",
+     0.9,
+     "TG.CreatePoint(-4.2, 2.1, 1.0)"
+    ],
+    [
+     "call",
+     "HoleFeatures.AddCBoreByDistanceExtent",
+     "HoleFeatures.CreateLinearPlacementDefinition(Face, Edge, 0.8, Edge, 0.9, TG.CreatePoint(-4.2, 2.1, 1.0))",
+     0.55,
+     10.0,
+     20994,
+     1.0,
+     0.55
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "hole_linear",
+   "arguments": {
+    "face_axis": "z",
+    "face_value": 77,
+    "ref1_axis": "x",
+    "ref1_value": -50,
+    "dist1": 8,
+    "ref2_axis": "y",
+    "ref2_value": 30,
+    "dist2": 9
+   },
+   "error": true,
+   "text": "Error executing tool hole_linear: No planar face at z=77.0mm",
+   "inventor": []
+  }
+ ],
+ "parameters": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "set_parameter",
+   "arguments": {
+    "name": "D0",
+    "expression": "12 mm"
+   },
+   "error": false,
+   "text": "Parameter 'D0' set to '12 mm' (value=1.0)",
+   "inventor": [
+    [
+     "set",
+     "Parameter",
+     "Expression"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "set_parameter",
+   "arguments": {
+    "name": "nope",
+    "expression": "1"
+   },
+   "error": true,
+   "text": "Error executing tool set_parameter: Parameter 'nope' not found.",
+   "inventor": []
+  },
+  {
+   "tool": "add_parameter",
+   "arguments": {
+    "name": "ancho",
+    "expression": "100"
+   },
+   "error": false,
+   "text": "User parameter 'ancho' = '100' (mm) added",
+   "inventor": [
+    [
+     "call",
+     "UserParameters.AddByExpression",
+     "ancho",
+     "100",
+     "mm"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "add_parameter",
+   "arguments": {
+    "name": "giro",
+    "expression": "d0 * 2",
+    "units": "deg"
+   },
+   "error": false,
+   "text": "User parameter 'giro' = 'd0 * 2' (deg) added",
+   "inventor": [
+    [
+     "call",
+     "UserParameters.AddByExpression",
+     "giro",
+     "d0 * 2",
+     "deg"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "get_parameters",
+   "arguments": {},
+   "error": false,
+   "text": "[\n  {\n    \"name\": \"d0\",\n    \"value\": 1.0,\n    \"expression\": \"12 mm\",\n    \"unit\": \"mm\"\n  },\n  {\n    \"name\": \"d1\",\n    \"value\": 0.8,\n    \"expression\": \"8 mm\",\n    \"unit\": \"mm\"\n  }\n]",
+   "inventor": []
+  }
+ ],
+ "sheet metal": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "set_sheet_metal_thickness",
+   "arguments": {},
+   "error": false,
+   "text": "Sheet metal thickness set to 0.8mm (style: Default_mm)",
+   "inventor": [
+    [
+     "set",
+     "SheetMetalStyle.Thickness",
+     "0,800 mm"
+    ]
+   ]
+  },
+  {
+   "tool": "set_sheet_metal_thickness",
+   "arguments": {
+    "thickness": 1.5
+   },
+   "error": false,
+   "text": "Sheet metal thickness set to 1.5mm (style: Default_mm)",
+   "inventor": [
+    [
+     "set",
+     "SheetMetalStyle.Thickness",
+     "1,500 mm"
+    ]
+   ]
+  },
+  {
+   "tool": "sheet_metal_face",
+   "arguments": {},
+   "error": false,
+   "text": "Sheet metal face: Face3 | V 72500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "FaceFeatures.CreateFaceFeatureDefinition",
+     "Sketch2.Profiles.AddForSolid()"
+    ],
+    [
+     "call",
+     "FaceFeatures.Add",
+     "FaceFeatures.CreateFaceFeatureDefinition(Sketch2.Profiles.AddForSolid())"
+    ]
+   ]
+  },
+  {
+   "tool": "sheet_metal_face",
+   "arguments": {
+    "sketch_index": 1
+   },
+   "error": false,
+   "text": "Sheet metal face: Face4 | V 85000 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch1.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "FaceFeatures.CreateFaceFeatureDefinition",
+     "Sketch1.Profiles.AddForSolid()"
+    ],
+    [
+     "call",
+     "FaceFeatures.Add",
+     "FaceFeatures.CreateFaceFeatureDefinition(Sketch1.Profiles.AddForSolid())"
+    ]
+   ]
+  },
+  {
+   "tool": "flange",
+   "arguments": {
+    "edge_indices": "1"
+   },
+   "error": false,
+   "text": "Flange 25mm @ 90° on 1 edge(s): Flange5 | V 97500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "FlangeFeatures.CreateFlangeDefinition",
+     "EdgeCollection",
+     1.5707963267948966,
+     2.5
+    ],
+    [
+     "call",
+     "FlangeFeatures.Add",
+     "FlangeFeatures.CreateFlangeDefinition(EdgeCollection, 1.5707963267948966, 2.5)"
+    ],
+    [
+     "set",
+     "Flange5.Definition.HeightExtent.Distance.Expression",
+     "25 mm"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "flange",
+   "arguments": {
+    "edge_indices": "1,2",
+    "distance": 450,
+    "angle": 45
+   },
+   "error": false,
+   "text": "Flange 450.0mm @ 45.0° on 2 edge(s): Flange6 | V 110000 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "EdgeCollection.Add",
+     "Edge"
+    ],
+    [
+     "call",
+     "FlangeFeatures.CreateFlangeDefinition",
+     "EdgeCollection",
+     0.7853981633974483,
+     2.5
+    ],
+    [
+     "call",
+     "FlangeFeatures.Add",
+     "FlangeFeatures.CreateFlangeDefinition(EdgeCollection, 0.7853981633974483, 2.5)"
+    ],
+    [
+     "set",
+     "Flange6.Definition.HeightExtent.Distance.Expression",
+     "450.0 mm"
+    ],
+    [
+     "call",
+     "Document",
+     "Update"
+    ]
+   ]
+  },
+  {
+   "tool": "sheet_metal_cut",
+   "arguments": {},
+   "error": false,
+   "text": "Sheet metal cut: Cut7 | V 109750 (-250 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "CutFeatures.CreateCutDefinition",
+     "Sketch2.Profiles.AddForSolid()"
+    ],
+    [
+     "call",
+     "CutFeatures.Add",
+     "CutFeatures.CreateCutDefinition(Sketch2.Profiles.AddForSolid())"
+    ]
+   ]
+  },
+  {
+   "tool": "inspect",
+   "arguments": {},
+   "error": false,
+   "text": "{\n \"document\": \"Pieza1\",\n \"volume_mm3\": 109750,\n \"bbox_mm\": {\n  \"x\": [\n   -50.0,\n   50.0\n  ],\n  \"y\": [\n   -30.0,\n   30.0\n  ],\n  \"z\": [\n   0.0,\n   10.0\n  ]\n },\n \"faces\": 6,\n \"edges\": 12,\n \"features\": [\n  \"[1] Extrusion1\",\n  \"[2] Hole1\",\n  \"[3] Face3\",\n  \"[4] Face4\",\n  \"[5] Flange5\",\n  \"[6] Flange6\",\n  \"[7] Cut7\"\n ],\n \"sketches\": [\n  \"Sketch1\",\n  \"Sketch2\"\n ],\n \"sheet_metal_thickness\": \"1,500 mm\"\n}",
+   "inventor": []
+  }
+ ],
+ "feature tree": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "suppress_feature",
+   "arguments": {
+    "indices": "1,2"
+   },
+   "error": false,
+   "text": "Suppressed: Extrusion1, Hole1",
+   "inventor": [
+    [
+     "set",
+     "Feature",
+     "Suppressed"
+    ],
+    [
+     "set",
+     "Feature",
+     "Suppressed"
+    ]
+   ]
+  },
+  {
+   "tool": "list_features",
+   "arguments": {},
+   "error": false,
+   "text": "[\n  {\n    \"index\": 1,\n    \"name\": \"Extrusion1\",\n    \"type\": \"83886592\",\n    \"suppressed\": true\n  },\n  {\n    \"index\": 2,\n    \"name\": \"Hole1\",\n    \"type\": \"83907072\",\n    \"suppressed\": true\n  }\n]",
+   "inventor": []
+  },
+  {
+   "tool": "suppress_feature",
+   "arguments": {
+    "indices": "2",
+    "suppressed": false
+   },
+   "error": false,
+   "text": "Unsuppressed: Hole1",
+   "inventor": [
+    [
+     "set",
+     "Feature",
+     "Suppressed"
+    ]
+   ]
+  },
+  {
+   "tool": "delete_feature",
+   "arguments": {
+    "indices": "1,2"
+   },
+   "error": false,
+   "text": "Deleted 2 feature(s): indices [1, 2]",
+   "inventor": [
+    [
+     "call",
+     "Feature",
+     "Delete"
+    ],
+    [
+     "call",
+     "Feature",
+     "Delete"
+    ]
+   ]
+  },
+  {
+   "tool": "delete_feature",
+   "arguments": {
+    "indices": "9"
+   },
+   "error": true,
+   "text": "Error executing tool delete_feature: Feature index 9 out of range (1–2)",
+   "inventor": []
+  }
+ ],
+ "transactions": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "transaction",
+   "arguments": {},
+   "error": false,
+   "text": "Transaction 'MCP batch' started",
+   "inventor": [
+    [
+     "call",
+     "TransactionManager.StartTransaction",
+     "Document",
+     "MCP batch"
+    ]
+   ]
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "begin",
+    "name": "otra"
+   },
+   "error": false,
+   "text": "Transaction already open — commit or abort it first",
+   "inventor": []
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "commit"
+   },
+   "error": false,
+   "text": "Transaction committed",
+   "inventor": [
+    [
+     "call",
+     "TransactionManager.StartTransaction(Document, MCP batch).End"
+    ]
+   ]
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "commit"
+   },
+   "error": false,
+   "text": "No open transaction",
+   "inventor": []
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "begin",
+    "name": "soporte"
+   },
+   "error": false,
+   "text": "Transaction 'soporte' started",
+   "inventor": [
+    [
+     "call",
+     "TransactionManager.StartTransaction",
+     "Document",
+     "soporte"
+    ]
+   ]
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "abort"
+   },
+   "error": false,
+   "text": "Transaction aborted — all changes since 'begin' rolled back",
+   "inventor": [
+    [
+     "call",
+     "TransactionManager.StartTransaction(Document, soporte).Abort"
+    ]
+   ]
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "abort"
+   },
+   "error": false,
+   "text": "No open transaction",
+   "inventor": []
+  },
+  {
+   "tool": "transaction",
+   "arguments": {
+    "action": "undo"
+   },
+   "error": false,
+   "text": "Unknown action 'undo'. Use begin / commit / abort.",
+   "inventor": []
+  }
+ ],
+ "documents": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "create_part",
+   "arguments": {},
+   "error": false,
+   "text": "Part created: Pieza2",
+   "inventor": [
+    [
+     "call",
+     "Documents.Add",
+     12290,
+     "<tmp>\\Metric\\Standard (mm).ipt",
+     true
+    ]
+   ]
+  },
+  {
+   "tool": "create_part",
+   "arguments": {
+    "name": "Soporte",
+    "template": "sheet_metal"
+   },
+   "error": false,
+   "text": "Part created: Soporte",
+   "inventor": [
+    [
+     "call",
+     "Documents.Add",
+     12290,
+     "<tmp>\\Metric\\Sheet Metal (mm).ipt",
+     true
+    ],
+    [
+     "set",
+     "Document.DisplayName",
+     "Soporte"
+    ]
+   ]
+  },
+  {
+   "tool": "create_part",
+   "arguments": {
+    "template": "english"
+   },
+   "error": false,
+   "text": "Part created: Pieza2",
+   "inventor": [
+    [
+     "call",
+     "Documents.Add",
+     12290,
+     "<tmp>\\en-US\\Standard.ipt",
+     true
+    ]
+   ]
+  },
+  {
+   "tool": "create_part",
+   "arguments": {
+    "template": "<tmp>/Metric/Standard (mm).ipt"
+   },
+   "error": false,
+   "text": "Part created: Pieza2",
+   "inventor": [
+    [
+     "call",
+     "Documents.Add",
+     12290,
+     "<tmp>/Metric/Standard (mm).ipt",
+     true
+    ]
+   ]
+  },
+  {
+   "tool": "create_part",
+   "arguments": {
+    "template": "<tmp>/no.ipt"
+   },
+   "error": true,
+   "text": "Error executing tool create_part: Template not found: <tmp>/no.ipt",
+   "inventor": []
+  },
+  {
+   "tool": "save_document",
+   "arguments": {
+    "path": "<tmp>/pieza.ipt"
+   },
+   "error": false,
+   "text": "Saved as: <tmp>\\pieza.ipt",
+   "inventor": [
+    [
+     "call",
+     "Document",
+     "SaveAs"
+    ],
+    [
+     "set",
+     "Document",
+     "saved_as"
+    ]
+   ]
+  },
+  {
+   "tool": "save_document",
+   "arguments": {
+    "path": " "
+   },
+   "error": true,
+   "text": "Error executing tool save_document: Refusing to save without an explicit path: ask the user where to save the file.",
+   "inventor": []
+  },
+  {
+   "tool": "save_document",
+   "arguments": {
+    "path": "D:/ACCDocs/pieza.ipt"
+   },
+   "error": true,
+   "text": "Error executing tool save_document: Refusing to save under ACC (an ACCDocs folder): D:/ACCDocs/pieza.ipt",
+   "inventor": []
+  },
+  {
+   "tool": "export_document",
+   "arguments": {
+    "path": "<tmp>/pieza.step"
+   },
+   "error": false,
+   "text": "Exported to: <tmp>\\pieza.step (STEP)",
+   "inventor": [
+    [
+     "call",
+     "TransientObjects.CreateTranslationContext"
+    ],
+    [
+     "set",
+     "TransientObjects.CreateTranslationContext().Type",
+     13059
+    ],
+    [
+     "call",
+     "TransientObjects.CreateNameValueMap"
+    ],
+    [
+     "call",
+     "TransientObjects.CreateDataMedium"
+    ],
+    [
+     "set",
+     "TransientObjects.CreateDataMedium().FileName",
+     "<tmp>\\pieza.step"
+    ],
+    [
+     "call",
+     "STEP translator.SaveCopyAs",
+     "Document",
+     "TransientObjects.CreateTranslationContext()",
+     "TransientObjects.CreateNameValueMap()",
+     "TransientObjects.CreateDataMedium()"
+    ]
+   ]
+  },
+  {
+   "tool": "export_document",
+   "arguments": {
+    "path": "<tmp>/pieza.stl",
+    "format": "stl"
+   },
+   "error": false,
+   "text": "Exported to: <tmp>\\pieza.stl (STL)",
+   "inventor": [
+    [
+     "call",
+     "TransientObjects.CreateTranslationContext"
+    ],
+    [
+     "set",
+     "TransientObjects.CreateTranslationContext().Type",
+     13059
+    ],
+    [
+     "call",
+     "TransientObjects.CreateNameValueMap"
+    ],
+    [
+     "call",
+     "TransientObjects.CreateDataMedium"
+    ],
+    [
+     "set",
+     "TransientObjects.CreateDataMedium().FileName",
+     "<tmp>\\pieza.stl"
+    ],
+    [
+     "call",
+     "STL translator.SaveCopyAs",
+     "Document",
+     "TransientObjects.CreateTranslationContext()",
+     "TransientObjects.CreateNameValueMap()",
+     "TransientObjects.CreateDataMedium()"
+    ]
+   ]
+  },
+  {
+   "tool": "export_document",
+   "arguments": {
+    "path": "<tmp>/pieza.dwg",
+    "format": "DWG"
+   },
+   "error": true,
+   "text": "Error executing tool export_document: Unsupported format: DWG. Use STEP, STL, SAT, or IGES.",
+   "inventor": []
+  },
+  {
+   "tool": "export_document",
+   "arguments": {
+    "path": ""
+   },
+   "error": true,
+   "text": "Error executing tool export_document: Refusing to export without an explicit path: ask the user where to export the file.",
+   "inventor": []
+  },
+  {
+   "tool": "export_document",
+   "arguments": {
+    "path": "D:/ACCDocs/pieza.step"
+   },
+   "error": true,
+   "text": "Error executing tool export_document: Refusing to export under ACC (an ACCDocs folder): D:/ACCDocs/pieza.step",
+   "inventor": []
+  }
+ ],
+ "code": [
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "print(app.SoftwareVersion.DisplayVersion, doc.DisplayName, body.Faces.Count, comp.Features.Count, inv.is_connected())"
+   },
+   "error": false,
+   "text": "2024.3 Pieza1 6 2 True",
+   "inventor": []
+  },
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "ancho = 12"
+   },
+   "error": false,
+   "text": "(ok, no output)",
+   "inventor": []
+  },
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "print(ancho, math.floor(2.7))"
+   },
+   "error": false,
+   "text": "12 2",
+   "inventor": []
+  },
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "print('antes')\nraise ValueError('roto')"
+   },
+   "error": false,
+   "text": "antes\nERROR:\nTraceback (most recent call last):\n  File \"<server.py>\", line <n>, in execute_python\n    exec(compile(code, \"<mcp>\", \"exec\"), _exec_ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<mcp>\", line 2, in <module>\nValueError: roto\n",
+   "inventor": []
+  },
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "print('x' * 7000)"
+   },
+   "error": false,
+   "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n... (truncated at 6000 chars)",
+   "inventor": []
+  },
+  {
+   "tool": "execute_python",
+   "arguments": {
+    "code": "esto no es python"
+   },
+   "error": false,
+   "text": "ERROR:\nTraceback (most recent call last):\n  File \"<server.py>\", line <n>, in execute_python\n    exec(compile(code, \"<mcp>\", \"exec\"), _exec_ns)\n         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<mcp>\", line 1\n    esto no es python\n         ^^\nSyntaxError: invalid syntax\n",
+   "inventor": []
+  },
+  {
+   "tool": "status",
+   "arguments": {},
+   "error": false,
+   "text": "{\n  \"name\": \"Pieza1\",\n  \"full_path\": \"\",\n  \"type\": \"12290\",\n  \"sketches_count\": 2,\n  \"features_count\": 2,\n  \"bodies_count\": 1,\n  \"edges_count\": 12,\n  \"faces_count\": 6\n}",
+   "inventor": []
+  }
+ ],
+ "input": [
+  {
+   "tool": "extrude",
+   "arguments": {
+    "distance": "abc"
+   },
+   "error": true,
+   "text": "Error executing tool extrude: 1 validation error for extrudeArguments\ndistance\n  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/<version>/v/float_parsing",
+   "inventor": []
+  },
+  {
+   "tool": "save_document",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool save_document: 1 validation error for save_documentArguments\npath\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/<version>/v/missing",
+   "inventor": []
+  },
+  {
+   "tool": "draw_closed_profile",
+   "arguments": {
+    "points": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "error": true,
+   "text": "Error executing tool draw_closed_profile: 1 validation error for draw_closed_profileArguments\npoints\n  Input should be a valid string [type=string_type, input_value=[[0, 0], [1, 1]], input_type=list]\n    For further information visit https://errors.pydantic.dev/<version>/v/string_type",
+   "inventor": []
+  },
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "extrude",
+   "arguments": {
+    "distance": "10",
+    "nope": 1
+   },
+   "error": false,
+   "text": "Extrude 10.0mm positive (join): Extrude3 | V 72500 (+12500 mm³) | F6 E12",
+   "inventor": [
+    [
+     "call",
+     "Sketch2.Profiles.AddForSolid"
+    ],
+    [
+     "call",
+     "ExtrudeFeatures.AddByDistanceExtent",
+     "Sketch2.Profiles.AddForSolid()",
+     1.0,
+     20993,
+     20481
+    ]
+   ]
+  },
+  {
+   "tool": "suppress_feature",
+   "arguments": {
+    "indices": "1",
+    "suppressed": "maybe"
+   },
+   "error": true,
+   "text": "Error executing tool suppress_feature: 1 validation error for suppress_featureArguments\nsuppressed\n  Input should be a valid boolean, unable to interpret input [type=bool_parsing, input_value='maybe', input_type=str]\n    For further information visit https://errors.pydantic.dev/<version>/v/bool_parsing",
+   "inventor": []
+  },
+  {
+   "tool": "create_sketch",
+   "arguments": {
+    "face_index": 1.5
+   },
+   "error": true,
+   "text": "Error executing tool create_sketch: 1 validation error for create_sketchArguments\nface_index\n  Input should be a valid integer, got a number with a fractional part [type=int_from_float, input_value=1.5, input_type=float]\n    For further information visit https://errors.pydantic.dev/<version>/v/int_from_float",
+   "inventor": []
+  }
+ ],
+ "not connected": [
+  {
+   "tool": "status",
+   "arguments": {},
+   "error": false,
+   "text": "Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  },
+  {
+   "tool": "inspect",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool inspect: Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  },
+  {
+   "tool": "extrude",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool extrude: Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  },
+  {
+   "tool": "transaction",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool transaction: Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  },
+  {
+   "tool": "save_document",
+   "arguments": {
+    "path": "<tmp>/x.ipt"
+   },
+   "error": true,
+   "text": "Error executing tool save_document: Not connected to Inventor. Call connect() first.",
+   "inventor": []
+  }
+ ],
+ "no document": [
+  {
+   "tool": "connect",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to running Inventor 2024.3",
+   "inventor": []
+  },
+  {
+   "tool": "status",
+   "arguments": {},
+   "error": false,
+   "text": "Connected to Inventor, but no document is open.",
+   "inventor": []
+  },
+  {
+   "tool": "inspect",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool inspect: No active document open in Inventor.",
+   "inventor": []
+  },
+  {
+   "tool": "extrude",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool extrude: No active document open in Inventor.",
+   "inventor": []
+  },
+  {
+   "tool": "get_parameters",
+   "arguments": {},
+   "error": true,
+   "text": "Error executing tool get_parameters: No active document open in Inventor.",
+   "inventor": []
+  }
+ ]
+}

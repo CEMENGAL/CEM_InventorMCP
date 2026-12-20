@@ -1,0 +1,1372 @@
+[
+ {
+  "name": "execute_python",
+  "description": "Execute Python code against the live Inventor connection.\n\nPre-bound objects (re-resolved fresh on every call):\n  inv  — InventorConnection wrapper (all high-level methods, mm units)\n  app  — Inventor.Application COM object\n  doc  — active document          comp — its ComponentDefinition\n  body — comp.SurfaceBodies.Item(1) (or None)\n  tg   — TransientGeometry        math — math module\nVariables you assign persist between calls (one shared namespace).\nInternal COM units are CENTIMETERS — divide mm by 10.\nReturns captured stdout (print your results!) or the traceback on error.\nUnrestricted: never save or close the user's documents with it; use save_document\nwith the user's explicit path instead.\n",
+  "inputSchema": {
+   "properties": {
+    "code": {
+     "title": "Code",
+     "type": "string"
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "title": "execute_pythonArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "execute_pythonOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "reload_api",
+  "description": "Hot-reload inventor_api.py from disk. Use after editing the wrapper —\nno Claude Code restart needed. Keeps the existing COM connection.",
+  "inputSchema": {
+   "properties": {},
+   "title": "reload_apiArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "reload_apiOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "inspect",
+  "description": "Compact snapshot of the active part: volume, bbox, faces/edges count,\nfeature tree with names, sketches, sheet metal thickness. One call instead\nof several diagnostic queries.",
+  "inputSchema": {
+   "properties": {},
+   "title": "inspectArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "inspectOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_edges",
+  "description": "Compact edge table of body 1: '[i] L=200.0 mid=(0.0,-225.0,0.8)' per line.\nUse to locate edges for flange/fillet/chamfer. min_length filters small edges (mm).",
+  "inputSchema": {
+   "properties": {
+    "min_length": {
+     "default": 0,
+     "title": "Min Length",
+     "type": "number"
+    },
+    "max_count": {
+     "default": 60,
+     "title": "Max Count",
+     "type": "integer"
+    }
+   },
+   "title": "list_edgesArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "list_edgesOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_faces",
+  "description": "Compact face table of body 1: '[i] Plane A=90000 c=(0.0,225.0,12.5)' per line.\nUse to locate faces for sketching/cuts. min_area filters small faces (mm²).",
+  "inputSchema": {
+   "properties": {
+    "min_area": {
+     "default": 0,
+     "title": "Min Area",
+     "type": "number"
+    },
+    "max_count": {
+     "default": 60,
+     "title": "Max Count",
+     "type": "integer"
+    }
+   },
+   "title": "list_facesArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "list_facesOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "transaction",
+  "description": "Wrap multiple operations in one undo unit with rollback.\n\nArgs:\n    action: \"begin\" before a risky multi-step build, then \"commit\" on success\n            or \"abort\" to roll back EVERYTHING since begin in one step.\n    name: label shown in Inventor's undo list.\n",
+  "inputSchema": {
+   "properties": {
+    "action": {
+     "default": "begin",
+     "title": "Action",
+     "type": "string"
+    },
+    "name": {
+     "default": "MCP batch",
+     "title": "Name",
+     "type": "string"
+    }
+   },
+   "title": "transactionArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "transactionOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "connect",
+  "description": "Connect to a running Autodesk Inventor. Launches Inventor only when the server\nruns with INVENTOR_AUTOSTART=1; otherwise ask the user to start it.\n\nArgs:\n    visible: Show the Inventor window when the server launches it (default True).\n",
+  "inputSchema": {
+   "properties": {
+    "visible": {
+     "default": true,
+     "title": "Visible",
+     "type": "boolean"
+    }
+   },
+   "title": "connectArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "connectOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "status",
+  "description": "Check connection status and active document info.",
+  "inputSchema": {
+   "properties": {},
+   "title": "statusArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "statusOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "create_part",
+  "description": "Create a new empty part document.\n\nArgs:\n    name: Display name for the part (optional).\n    template: Template type — \"metric\" (mm, default), \"english\" (inches), or full path to .ipt file.\n",
+  "inputSchema": {
+   "properties": {
+    "name": {
+     "default": "",
+     "title": "Name",
+     "type": "string"
+    },
+    "template": {
+     "default": "metric",
+     "title": "Template",
+     "type": "string"
+    }
+   },
+   "title": "create_partArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "create_partOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "save_document",
+  "description": "Save the active document as the given file. Only when the user asks, to the path the user gives.\n\nArgs:\n    path: Full file path to save as (e.g. \"D:/parts/flange.ipt\"). Required: there is no\n          in-place save, and a path under ACC (ACCDocs) is refused.\n",
+  "inputSchema": {
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "title": "save_documentArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "save_documentOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "export_document",
+  "description": "Export active document to another format.\n\nArgs:\n    path: Output file path (e.g. \"D:/export/part.step\").\n    format: Export format — STEP, STL, SAT, or IGES.\n",
+  "inputSchema": {
+   "properties": {
+    "path": {
+     "title": "Path",
+     "type": "string"
+    },
+    "format": {
+     "default": "STEP",
+     "title": "Format",
+     "type": "string"
+    }
+   },
+   "required": [
+    "path"
+   ],
+   "title": "export_documentArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "export_documentOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "create_sketch",
+  "description": "Create a new sketch on a work plane, a body face, or an offset work plane.\n\nArgs:\n    plane: Work plane — XY, XZ, or YZ. Ignored if face_index > 0.\n    face_index: Index of body face to sketch on (1-based). 0 = use work plane. Use list_faces() to locate.\n    offset: mm — sketch on a hidden work plane parallel to 'plane' at this distance\n            (positive = along plane normal: XY→+Z, XZ→+Y, YZ→+X). For ribs/bosses at a height.\n",
+  "inputSchema": {
+   "properties": {
+    "plane": {
+     "default": "XY",
+     "title": "Plane",
+     "type": "string"
+    },
+    "face_index": {
+     "default": 0,
+     "title": "Face Index",
+     "type": "integer"
+    },
+    "offset": {
+     "default": 0,
+     "title": "Offset",
+     "type": "number"
+    }
+   },
+   "title": "create_sketchArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "create_sketchOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "draw_rectangle",
+  "description": "Draw a centered rectangle in a sketch. Dimensions in mm.\n\nArgs:\n    x: Center X coordinate in mm.\n    y: Center Y coordinate in mm.\n    width: Width in mm.\n    height: Height in mm.\n    sketch_index: Sketch number (0 = latest sketch).\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "width": {
+     "default": 100,
+     "title": "Width",
+     "type": "number"
+    },
+    "height": {
+     "default": 50,
+     "title": "Height",
+     "type": "number"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    }
+   },
+   "title": "draw_rectangleArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "draw_rectangleOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "draw_circle",
+  "description": "Draw a circle in a sketch with an automatic diameter dimension. Dimensions in mm.\n\nArgs:\n    x: Center X coordinate in mm.\n    y: Center Y coordinate in mm.\n    diameter: Diameter in mm. A diameter constraint is added automatically.\n    sketch_index: Sketch number (0 = latest sketch).\n    construction: If True, draws a reference (construction) circle — not part of profile.\n                  Useful for showing bolt PCD (pitch circle diameter) without cutting.\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "diameter": {
+     "default": 50,
+     "title": "Diameter",
+     "type": "number"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    },
+    "construction": {
+     "default": false,
+     "title": "Construction",
+     "type": "boolean"
+    }
+   },
+   "title": "draw_circleArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "draw_circleOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "draw_line",
+  "description": "Draw a line in a sketch. Coordinates in mm.\n\nArgs:\n    x1: Start X in mm.\n    y1: Start Y in mm.\n    x2: End X in mm.\n    y2: End Y in mm.\n    sketch_index: Sketch number (0 = latest sketch).\n    construction: If True, line becomes a construction line (used as revolve axis, not part of profile).\n",
+  "inputSchema": {
+   "properties": {
+    "x1": {
+     "default": 0,
+     "title": "X1",
+     "type": "number"
+    },
+    "y1": {
+     "default": 0,
+     "title": "Y1",
+     "type": "number"
+    },
+    "x2": {
+     "default": 100,
+     "title": "X2",
+     "type": "number"
+    },
+    "y2": {
+     "default": 0,
+     "title": "Y2",
+     "type": "number"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    },
+    "construction": {
+     "default": false,
+     "title": "Construction",
+     "type": "boolean"
+    }
+   },
+   "title": "draw_lineArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "draw_lineOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "draw_polygon",
+  "description": "Draw a regular polygon in a sketch. Dimensions in mm.\n\nArgs:\n    x: Center X in mm.\n    y: Center Y in mm.\n    radius: Circumscribed radius in mm.\n    sides: Number of sides (e.g. 6 for hexagon).\n    sketch_index: Sketch number (0 = latest sketch).\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "radius": {
+     "default": 25,
+     "title": "Radius",
+     "type": "number"
+    },
+    "sides": {
+     "default": 6,
+     "title": "Sides",
+     "type": "integer"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    }
+   },
+   "title": "draw_polygonArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "draw_polygonOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "draw_closed_profile",
+  "description": "Draw a closed profile (polygon) from connected points. All coordinates in mm.\nLines share endpoints so Inventor recognizes the closed loop for extrude/revolve.\n\nArgs:\n    points: JSON array of [x,y] pairs in mm. Example: \"[[0,0],[50,0],[25,40]]\" for a triangle.\n    sketch_index: Sketch number (0 = latest sketch).\n",
+  "inputSchema": {
+   "properties": {
+    "points": {
+     "title": "Points",
+     "type": "string"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "points"
+   ],
+   "title": "draw_closed_profileArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "draw_closed_profileOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "extrude",
+  "description": "Extrude a sketch profile to create 3D geometry. Distance in mm.\n\nArgs:\n    distance: Extrusion distance in mm. Ignored when extent_type=\"all\".\n    direction: Direction — positive, negative, or symmetric.\n    operation: Boolean operation — join, cut, intersect, surface, or new.\n    sketch_index: Sketch number to extrude (0 = latest sketch).\n    extent_type: Extent type — \"distance\" (fixed distance, default) or \"all\" (through entire body).\n",
+  "inputSchema": {
+   "properties": {
+    "distance": {
+     "default": 10,
+     "title": "Distance",
+     "type": "number"
+    },
+    "direction": {
+     "default": "positive",
+     "title": "Direction",
+     "type": "string"
+    },
+    "operation": {
+     "default": "join",
+     "title": "Operation",
+     "type": "string"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    },
+    "extent_type": {
+     "default": "distance",
+     "title": "Extent Type",
+     "type": "string"
+    }
+   },
+   "title": "extrudeArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "extrudeOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "revolve",
+  "description": "Revolve a sketch profile around a work axis to create or cut 3D geometry.\n\nPREFERRED workflow — no construction line needed in sketch:\n  1. create_sketch(\"XY\")\n  2. draw_closed_profile([[0,0],[30,0],[30,8],[15,60],[0,60]])  ← profile only\n  3. revolve(axis=\"Y\", operation=\"join\")\n\nFor a revolve CUT (e.g. groove):\n  1. create_sketch(\"XY\")\n  2. draw_closed_profile([[8,26],[15,26],[15,34],[8,34]])  ← groove cross-section\n  3. revolve(axis=\"Y\", operation=\"cut\")\n\nProfile must be on one side of the axis (all X ≥ 0 when axis=\"Y\").\n\nArgs:\n    angle: Revolution angle in degrees (360 = full revolution, default).\n    axis: Rotation axis — \"X\", \"Y\", or \"Z\". Default \"Y\" for lathe parts on XY plane.\n    sketch_index: Sketch number (0 = latest sketch).\n    operation: Boolean operation — join (add material), cut (remove), intersect, or new.\n",
+  "inputSchema": {
+   "properties": {
+    "angle": {
+     "default": 360,
+     "title": "Angle",
+     "type": "number"
+    },
+    "axis": {
+     "default": "Y",
+     "title": "Axis",
+     "type": "string"
+    },
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    },
+    "operation": {
+     "default": "join",
+     "title": "Operation",
+     "type": "string"
+    }
+   },
+   "title": "revolveArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "revolveOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "fillet",
+  "description": "Add fillet (rounded edge) to edges of the solid body. Radius in mm.\n\nArgs:\n    radius: Fillet radius in mm.\n    edge_indices: Comma-separated edge indices (e.g. \"1,2,3\"). Use status() to see edge count.\n",
+  "inputSchema": {
+   "properties": {
+    "radius": {
+     "default": 2,
+     "title": "Radius",
+     "type": "number"
+    },
+    "edge_indices": {
+     "default": "1",
+     "title": "Edge Indices",
+     "type": "string"
+    }
+   },
+   "title": "filletArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "filletOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "chamfer",
+  "description": "Add chamfer (angled edge) to edges of the solid body. Distance in mm.\n\nArgs:\n    distance: Chamfer distance in mm.\n    edge_indices: Comma-separated edge indices (e.g. \"1,2,3\").\n",
+  "inputSchema": {
+   "properties": {
+    "distance": {
+     "default": 2,
+     "title": "Distance",
+     "type": "number"
+    },
+    "edge_indices": {
+     "default": "1",
+     "title": "Edge Indices",
+     "type": "string"
+    }
+   },
+   "title": "chamferArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "chamferOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "hole",
+  "description": "Create a native Inventor HoleFeature. Dimensions in mm.\nCreates a proper Hole feature (not extrude cut) — works with circular_pattern.\nSupports both plain drilled holes and tapped (threaded) metric holes.\n\nArgs:\n    x: Hole center X in mm.\n    y: Hole center Y in mm.\n    diameter: Hole diameter in mm. For tapped holes this is the nominal thread diameter (e.g. 16 for M16).\n    depth: Hole depth in mm. 0 = through-all (default).\n    tapped: True = create tapped (threaded) hole with ISO Metric profile (6H). False = plain drilled hole.\n    pitch: Thread pitch in mm (e.g. 2.0 for M16x2). 0 = auto-select standard coarse pitch.\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "diameter": {
+     "default": 10,
+     "title": "Diameter",
+     "type": "number"
+    },
+    "depth": {
+     "default": 0,
+     "title": "Depth",
+     "type": "number"
+    },
+    "tapped": {
+     "default": false,
+     "title": "Tapped",
+     "type": "boolean"
+    },
+    "pitch": {
+     "default": 0,
+     "title": "Pitch",
+     "type": "number"
+    }
+   },
+   "title": "holeArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "holeOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "hole_linear",
+  "description": "Hole placed parametrically from two edges of a face (Linear placement).\nSurvives part resizing — hole keeps its distance from the edges.\nDrill direction resolved automatically (volume check).\n\nArgs:\n    face_axis/face_value: planar face to drill into, e.g. (\"z\", 25) = top face at Z=25mm.\n    ref1_axis/ref1_value/dist1: first edge of that face + distance from it, e.g. (\"x\", -34.5, 8).\n    ref2_axis/ref2_value/dist2: second edge + distance.\n    diameter: hole diameter mm (or thread nominal if tapped, e.g. 5 for M5).\n    depth: 0 = through-all, otherwise depth in mm.\n    tapped: True = ISO metric thread 6H (standard coarse pitch unless pitch given).\n    pitch: thread pitch mm (0 = auto standard coarse).\n    cbore_diameter/cbore_depth: >0 adds counterbore seat (M5 ISO 4762: 10 and 5.5).\n",
+  "inputSchema": {
+   "properties": {
+    "face_axis": {
+     "title": "Face Axis",
+     "type": "string"
+    },
+    "face_value": {
+     "title": "Face Value",
+     "type": "number"
+    },
+    "ref1_axis": {
+     "title": "Ref1 Axis",
+     "type": "string"
+    },
+    "ref1_value": {
+     "title": "Ref1 Value",
+     "type": "number"
+    },
+    "dist1": {
+     "title": "Dist1",
+     "type": "number"
+    },
+    "ref2_axis": {
+     "title": "Ref2 Axis",
+     "type": "string"
+    },
+    "ref2_value": {
+     "title": "Ref2 Value",
+     "type": "number"
+    },
+    "dist2": {
+     "title": "Dist2",
+     "type": "number"
+    },
+    "diameter": {
+     "default": 5.5,
+     "title": "Diameter",
+     "type": "number"
+    },
+    "depth": {
+     "default": 0,
+     "title": "Depth",
+     "type": "number"
+    },
+    "tapped": {
+     "default": false,
+     "title": "Tapped",
+     "type": "boolean"
+    },
+    "pitch": {
+     "default": 0,
+     "title": "Pitch",
+     "type": "number"
+    },
+    "cbore_diameter": {
+     "default": 0,
+     "title": "Cbore Diameter",
+     "type": "number"
+    },
+    "cbore_depth": {
+     "default": 0,
+     "title": "Cbore Depth",
+     "type": "number"
+    }
+   },
+   "required": [
+    "face_axis",
+    "face_value",
+    "ref1_axis",
+    "ref1_value",
+    "dist1",
+    "ref2_axis",
+    "ref2_value",
+    "dist2"
+   ],
+   "title": "hole_linearArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "hole_linearOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "circular_pattern",
+  "description": "Create a circular (rotational) pattern of a feature around a work axis.\nIdeal for bolt holes around a flange — one hole + circular_pattern instead of 8 holes.\n\nArgs:\n    feature_index: Index of the feature to pattern (from list_features()).\n    count: Number of instances (total including the original).\n    angle: Total span angle in degrees (360 = full circle).\n    axis: Rotation axis — X, Y, or Z (default Z for flanges).\n",
+  "inputSchema": {
+   "properties": {
+    "feature_index": {
+     "title": "Feature Index",
+     "type": "integer"
+    },
+    "count": {
+     "default": 8,
+     "title": "Count",
+     "type": "integer"
+    },
+    "angle": {
+     "default": 360,
+     "title": "Angle",
+     "type": "number"
+    },
+    "axis": {
+     "default": "Z",
+     "title": "Axis",
+     "type": "string"
+    }
+   },
+   "required": [
+    "feature_index"
+   ],
+   "title": "circular_patternArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "circular_patternOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "get_parameters",
+  "description": "Get all parameters of the active document. Returns JSON list.",
+  "inputSchema": {
+   "properties": {},
+   "title": "get_parametersArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "get_parametersOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "set_parameter",
+  "description": "Set a parameter value by name.\n\nArgs:\n    name: Parameter name (e.g. \"d0\", \"width\").\n    expression: New value or expression (e.g. \"50 mm\", \"d0 * 2\").\n",
+  "inputSchema": {
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "expression": {
+     "title": "Expression",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "expression"
+   ],
+   "title": "set_parameterArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "set_parameterOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "add_parameter",
+  "description": "Add a new user parameter.\n\nArgs:\n    name: Parameter name (e.g. \"flange_diameter\").\n    expression: Value or expression (e.g. \"100\", \"width * 2\").\n    units: Units — mm, cm, m, deg, etc.\n",
+  "inputSchema": {
+   "properties": {
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "expression": {
+     "title": "Expression",
+     "type": "string"
+    },
+    "units": {
+     "default": "mm",
+     "title": "Units",
+     "type": "string"
+    }
+   },
+   "required": [
+    "name",
+    "expression"
+   ],
+   "title": "add_parameterArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "add_parameterOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "set_sheet_metal_thickness",
+  "description": "Set the active sheet metal style's thickness. Use after create_part(template=\"sheet_metal\").",
+  "inputSchema": {
+   "properties": {
+    "thickness": {
+     "default": 0.8,
+     "title": "Thickness",
+     "type": "number"
+    }
+   },
+   "title": "set_sheet_metal_thicknessArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "set_sheet_metal_thicknessOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "sheet_metal_face",
+  "description": "Create a base Sheet Metal Face from a closed sketch profile.\nThe first flat panel in a sheet metal part. Uses style's Thickness automatically.",
+  "inputSchema": {
+   "properties": {
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    }
+   },
+   "title": "sheet_metal_faceArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "sheet_metal_faceOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "flange",
+  "description": "Add a Sheet Metal Flange (bent wall) to one or more edges.\n\nReal sheet-metal feature (vs Extrude) — supports Flat Pattern unfolding,\nhas proper bend radius, depth ties to Thickness.\n\nArgs:\n    edge_indices: Comma-separated edge indices (use find_edge to locate).\n    distance: Flange height in mm (default 25 = Inventor default).\n    angle: Bend angle in degrees (default 90 = perpendicular).\n",
+  "inputSchema": {
+   "properties": {
+    "edge_indices": {
+     "title": "Edge Indices",
+     "type": "string"
+    },
+    "distance": {
+     "default": 25,
+     "title": "Distance",
+     "type": "number"
+    },
+    "angle": {
+     "default": 90,
+     "title": "Angle",
+     "type": "number"
+    }
+   },
+   "required": [
+    "edge_indices"
+   ],
+   "title": "flangeArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "flangeOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "sheet_metal_cut",
+  "description": "Cut through the panel — depth = Thickness automatically (parametric!).\nSketch should be on the panel face (not a work plane) for correct behavior.\nOne sketch with multiple closed shapes = one Cut feature with multiple holes.\n",
+  "inputSchema": {
+   "properties": {
+    "sketch_index": {
+     "default": 0,
+     "title": "Sketch Index",
+     "type": "integer"
+    }
+   },
+   "title": "sheet_metal_cutArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "sheet_metal_cutOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "find_edge",
+  "description": "Find an edge by its midpoint coordinates (mm). Returns edge index (string).\nUseful for flange — locate the edge to bend without printing all edges.\n\nArgs:\n    x/y/z: Target midpoint coordinates (mm).\n    use_x/y/z: Set True for each coord that should be matched (False = ignored).\n    tolerance: How close midpoint must be (mm). Default 0.1.\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "z": {
+     "default": 0,
+     "title": "Z",
+     "type": "number"
+    },
+    "use_x": {
+     "default": false,
+     "title": "Use X",
+     "type": "boolean"
+    },
+    "use_y": {
+     "default": false,
+     "title": "Use Y",
+     "type": "boolean"
+    },
+    "use_z": {
+     "default": false,
+     "title": "Use Z",
+     "type": "boolean"
+    },
+    "tolerance": {
+     "default": 0.1,
+     "title": "Tolerance",
+     "type": "number"
+    }
+   },
+   "title": "find_edgeArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "find_edgeOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "find_face",
+  "description": "Find a planar face by its centroid coordinates (mm). Returns face index (string).\nUseful for sheet metal Cut — locate the outer panel face to sketch on.\n\nArgs:\n    x/y/z: Target centroid coordinates (mm).\n    use_x/y/z: Set True for each coord that should be matched.\n    min_area: Minimum area in mm² (filters tiny edge faces). Default 100.\n    tolerance: Centroid match tolerance (mm). Default 0.5.\n",
+  "inputSchema": {
+   "properties": {
+    "x": {
+     "default": 0,
+     "title": "X",
+     "type": "number"
+    },
+    "y": {
+     "default": 0,
+     "title": "Y",
+     "type": "number"
+    },
+    "z": {
+     "default": 0,
+     "title": "Z",
+     "type": "number"
+    },
+    "use_x": {
+     "default": false,
+     "title": "Use X",
+     "type": "boolean"
+    },
+    "use_y": {
+     "default": false,
+     "title": "Use Y",
+     "type": "boolean"
+    },
+    "use_z": {
+     "default": false,
+     "title": "Use Z",
+     "type": "boolean"
+    },
+    "min_area": {
+     "default": 100,
+     "title": "Min Area",
+     "type": "number"
+    },
+    "tolerance": {
+     "default": 0.5,
+     "title": "Tolerance",
+     "type": "number"
+    }
+   },
+   "title": "find_faceArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "find_faceOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "list_features",
+  "description": "List all features in the active part. Returns JSON list.",
+  "inputSchema": {
+   "properties": {},
+   "title": "list_featuresArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "list_featuresOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "delete_feature",
+  "description": "Delete one or more features by index. Use list_features() to find indices.\n\nArgs:\n    indices: Comma-separated feature indices to delete (e.g. \"3,4,5\"). Deletes in reverse order automatically.\n",
+  "inputSchema": {
+   "properties": {
+    "indices": {
+     "title": "Indices",
+     "type": "string"
+    }
+   },
+   "required": [
+    "indices"
+   ],
+   "title": "delete_featureArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "delete_featureOutput",
+   "type": "object"
+  }
+ },
+ {
+  "name": "suppress_feature",
+  "description": "Suppress or unsuppress features (hide without deleting). Use list_features() to find indices.\n\nArgs:\n    indices: Comma-separated feature indices (e.g. \"3,4,5\").\n    suppressed: True to suppress (hide), False to unsuppress (show).\n",
+  "inputSchema": {
+   "properties": {
+    "indices": {
+     "title": "Indices",
+     "type": "string"
+    },
+    "suppressed": {
+     "default": true,
+     "title": "Suppressed",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "indices"
+   ],
+   "title": "suppress_featureArguments",
+   "type": "object"
+  },
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "suppress_featureOutput",
+   "type": "object"
+  }
+ }
+]

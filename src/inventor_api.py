@@ -1,8 +1,6 @@
 """Wrapper around Autodesk Inventor COM API."""
 
-import os
-import win32com.client
-import pythoncom
+import os  # Cemengal: pywin32 is imported in connect, so the service starts without it (CEM_Workspace#71)
 
 
 # Inventor 2026 enum constants (from type library)
@@ -30,6 +28,7 @@ kAlignedDim    = 19203
 class InventorConnection:
     def __init__(self):
         self._app = None
+        self._txn = None  # Cemengal: each session's own (CEM_Workspace#71)
 
     @property
     def app(self):
@@ -39,26 +38,19 @@ class InventorConnection:
             )
         return self._app
 
-    def connect(self, visible: bool = True) -> str:
+    def connect(self) -> str:
+        # Cemengal: attach only, whatever Inventor answers first; a session of the service overrides this
+        # (docs/decisions/0002, CEM_Workspace#71).
+        import pythoncom
+        import win32com.client
         pythoncom.CoInitialize()
         try:
             self._app = win32com.client.GetActiveObject("Inventor.Application")
             return f"Connected to running Inventor {self._app.SoftwareVersion.DisplayVersion}"
         except Exception:
             pass
-        # Cemengal: attach only; launch Inventor only when INVENTOR_AUTOSTART=1, so an agent never starts the
-        # shared Inventor behind the user's back (docs/decisions/0002).
-        if os.environ.get("INVENTOR_AUTOSTART") != "1":
-            raise RuntimeError(
-                "Inventor is not running. Start Inventor, then call connect again "
-                "(set INVENTOR_AUTOSTART=1 to let the server launch it)."
-            )
-        try:
-            self._app = win32com.client.Dispatch("Inventor.Application")
-            self._app.Visible = visible
-            return f"Started Inventor {self._app.SoftwareVersion.DisplayVersion}"
-        except Exception as e:
-            raise RuntimeError(f"Cannot connect to Inventor: {e}")
+        # Cemengal: never launched from here (docs/decisions/0002)
+        raise RuntimeError("Inventor is not running. Start Inventor, then call connect again.")
 
     def is_connected(self) -> bool:
         if self._app is None:

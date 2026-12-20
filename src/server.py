@@ -4,21 +4,12 @@ import json
 import logging
 from mcp.server.fastmcp import FastMCP
 from . import inventor_api as _api
+from .own_output import OWN_OUTPUT  # Cemengal: what each code prints, in its own answer (CEMENGAL/CEM_Workspace#71)
 from .temp_files import TempFolder  # Cemengal: logs in %TEMP%\Cemengal\InventorMCP (docs/decisions/0004)
 
-mcp = FastMCP(
-    "cem-inventormcp",  # Cemengal: named after its repo, root decision 0050 point 8 (CEMENGAL/CEM_Workspace#12)
-    instructions=(
-        "MCP server for parametric 3D modeling in Autodesk Inventor. "
-        "All dimensions are in millimeters. "
-        "Typical workflow: connect → create_part → create_sketch → draw geometry → extrude/revolve. "
-        # Cemengal: save only to a path the user gives (docs/decisions/0003)
-        "Save only when the user asks, to the explicit path the user gives. "
-        "For anything not covered by a dedicated tool, use execute_python "
-        "(persistent namespace, live inv/app/comp/body/tg objects). "
-        "After editing inventor_api.py on disk, call reload_api — no server restart needed."
-    ),
-)
+# Cemengal: the source of the tools, published by cem_inventor_mcp with each one's role; its sessions run them, each
+# with its own `inv` and `_exec_ns`, and its profile has the instructions (CEMENGAL/CEM_Workspace#71).
+mcp = FastMCP("cem-inventormcp")
 
 inv = _api.InventorConnection()
 
@@ -45,7 +36,7 @@ def execute_python(code: str) -> str:
     with the user's explicit path instead.
     """
     # Cemengal: the docstring's last two lines (unrestricted; never save or close) (docs/decisions/0005)
-    import io, contextlib, traceback, math as _math
+    import io, traceback, math as _math
     ctx = {"inv": inv, "math": _math}
     try:
         if not inv.is_connected():
@@ -64,7 +55,7 @@ def execute_python(code: str) -> str:
     _exec_ns.update(ctx)
     buf = io.StringIO()
     try:
-        with contextlib.redirect_stdout(buf):
+        with OWN_OUTPUT.to(buf):  # Cemengal: not contextlib.redirect_stdout, which takes the whole process's
             exec(compile(code, "<mcp>", "exec"), _exec_ns)
         out = buf.getvalue().strip()
         if len(out) > 6000:
@@ -76,20 +67,7 @@ def execute_python(code: str) -> str:
         return (partial + "\n" if partial else "") + f"ERROR:\n{tb}"
 
 
-@mcp.tool()
-def reload_api() -> str:
-    """Hot-reload inventor_api.py from disk. Use after editing the wrapper —
-    no Claude Code restart needed. Keeps the existing COM connection."""
-    import importlib
-    global inv
-    importlib.reload(_api)
-    old_app = inv._app
-    inv = _api.InventorConnection()
-    inv._app = old_app
-    _exec_ns.clear()
-    return "inventor_api.py reloaded (connection preserved)"
-
-
+# Cemengal: reload_api is gone (CEMENGAL/CEM_Workspace#71)
 @mcp.tool()
 def inspect() -> str:
     """Compact snapshot of the active part: volume, bbox, faces/edges count,
@@ -127,15 +105,12 @@ def transaction(action: str = "begin", name: str = "MCP batch") -> str:
 # ---------- Connection ----------
 
 @mcp.tool()
-def connect(visible: bool = True) -> str:
-    """Connect to a running Autodesk Inventor. Launches Inventor only when the server
-    runs with INVENTOR_AUTOSTART=1; otherwise ask the user to start it.
-
-    Args:
-        visible: Show the Inventor window when the server launches it (default True).
+def connect() -> str:
+    """Connect to a running Autodesk Inventor. Never launches it: when none is running,
+    ask the user to start Inventor.
     """
-    # Cemengal: docstring says attach-only, launch with INVENTOR_AUTOSTART=1 (docs/decisions/0002)
-    return inv.connect(visible)
+    # Cemengal: attach only (docs/decisions/0002)
+    return inv.connect()
 
 
 @mcp.tool()
@@ -611,15 +586,3 @@ def configure_logging(temp: TempFolder | None = None):
     if root.level > logging.INFO or root.level == logging.NOTSET:
         root.setLevel(logging.INFO)
     return path
-
-
-def main():
-    try:
-        configure_logging()
-    except Exception:
-        pass  # Cemengal: a refused or unwritable log never stops the server
-    mcp.run(transport="stdio")
-
-
-if __name__ == "__main__":
-    main()

@@ -2,21 +2,23 @@
   "formato": "cem-flujo/1",
   "agente": "CEM_InventorMCP",
   "titulo": "Modelar una pieza en Autodesk Inventor",
-  "que_hace": "Deja que un modelo dibuje en tu Inventor abierto la pieza que le pides, en milímetros, con 36 herramientas MCP, y la guarda o la exporta solo cuando tú lo pides y a la ruta que das.",
+  "que_hace": "Deja que un modelo dibuje en tu Inventor abierto la pieza que le pides, en milímetros, con las herramientas que tu rol de CEM permite, y la guarda o la exporta solo cuando tú lo pides y a la ruta que das.",
   "actores": {
     "tu": {"etiqueta": "Tú", "tipo": "persona"},
     "modelo": {"etiqueta": "Modelo", "tipo": "modelo", "aclara": "El modelo del cliente MCP (Claude Code) que elige cada herramienta y sus valores."},
-    "cliente": {"etiqueta": "Claude Code", "tipo": "codigo", "aclara": "El programa cliente que arranca el servidor; no el modelo."},
-    "servidor": {"etiqueta": "Servidor MCP", "tipo": "codigo", "aclara": "src/server.py y src/inventor_api.py: código, sin juicio."},
+    "servicio": {"etiqueta": "Servicio", "tipo": "codigo", "aclara": "El servicio InventorMCP, junto a CEM_API en el servidor: comprueba tu cuenta y tu rol y lleva cada llamada a tu equipo. No es una IA."},
+    "conector": {"etiqueta": "Conector", "tipo": "codigo", "aclara": "El programa de tu equipo que maneja Inventor por COM (cem_inventor_mcp, con las herramientas de src/server.py): no es una IA. Sin cuenta, con cem-inventormcp-default, ese mismo código trabaja sin el servicio y solo lee."},
     "inventor": {"etiqueta": "Inventor", "tipo": "codigo", "aclara": "Autodesk Inventor, el programa de Autodesk que construye la geometría."}
   },
   "reglas_generales": [
-    {"actor": "servidor", "texto": "Todas las medidas de las herramientas van en milímetros; Inventor trabaja en centímetros y el servidor convierte."},
-    {"actor": "servidor", "texto": "Una herramienta de lectura nunca cambia el documento."},
-    {"actor": "servidor", "texto": "Nada se guarda ni se exporta sin una ruta explícita, y nunca bajo una carpeta ACCDocs."},
-    {"actor": "servidor", "texto": "Nunca arranca Inventor por su cuenta: solo si el servidor se lanzó con INVENTOR_AUTOSTART=1."},
+    {"actor": "conector", "texto": "Todas las medidas de las herramientas van en milímetros; Inventor trabaja en centímetros y el conector convierte."},
+    {"actor": "conector", "texto": "Una herramienta de lectura nunca cambia el documento."},
+    {"actor": "conector", "texto": "Nada se guarda ni se exporta sin una ruta explícita, y nunca bajo una carpeta ACCDocs."},
+    {"actor": "conector", "texto": "Nunca arranca Inventor, y una llamada va a un solo Inventor: nunca salta a otro."},
+    {"actor": "conector", "texto": "Cada sesión tiene su propia transacción y sus propias variables de execute_python; ninguna otra las ve."},
+    {"actor": "servicio", "texto": "execute_python corre cualquier código, así que solo llega a un Admin y solo al Inventor de su propia cuenta; sin cuenta no existe."},
     {"actor": "modelo", "texto": "execute_python no tiene restricciones: nunca guarda, cierra ni sale de tu trabajo con ella; para guardar usa save_document con tu ruta."},
-    {"actor": "servidor", "texto": "Su registro va solo a %TEMP%\\Cemengal\\InventorMCP\\, que se limpia sola."}
+    {"actor": "conector", "texto": "Su registro va solo a %TEMP%\\Cemengal\\InventorMCP\\ y no crece sin límite."}
   ],
   "pasos": [
     {
@@ -26,25 +28,37 @@
       "que_es": "Lo que tiene que estar en marcha antes del primer pedido.",
       "nodos": [
         {
-          "clave": "arrancar-servidor",
+          "clave": "abrir-conector",
           "tipo": "tarea",
-          "titulo": "El servidor arranca",
-          "que_es": "El servidor MCP cem-inventormcp, por stdio, en este ordenador.",
+          "titulo": "Abrir Inventor y el conector",
+          "que_es": "Lo que abres en tu equipo para trabajar. El Inventor en el que se dibuja es el tuyo.",
           "pasa": [
-            {"actor": "cliente", "texto": "Arranca el servidor desde .mcp.json como .venv\\Scripts\\python.exe -m src.server."},
-            {"actor": "servidor", "texto": "Abre su registro del día, server-yyyyMMdd.log; si no puede escribirlo, arranca igual."}
+            {"actor": "tu", "texto": "Abres Inventor en este ordenador, o dejas el que ya tienes abierto, y abres el conector."},
+            {"actor": "conector", "texto": "Enseña en su ventana qué Inventor ofrece; si hay otro abierto que no puede alcanzar, lo dice."}
           ],
-          "sale": "Las 36 herramientas, a disposición del modelo."
+          "sale": "El Inventor de tu equipo, localizado."
         },
         {
-          "clave": "abrir-inventor",
-          "tipo": "tarea",
-          "titulo": "Inventor abierto",
-          "que_es": "El Inventor en el que se dibuja es el tuyo, compartido con otros agentes.",
-          "pasa": [
-            {"actor": "tu", "texto": "Abres Inventor en este ordenador, o dejas el que ya tienes abierto."}
+          "clave": "hay-sesion",
+          "tipo": "rombo",
+          "titulo": "¿Hay una sesión de CEM válida?",
+          "decide": [
+            {"actor": "conector", "texto": "Usa la sesión que ya está guardada en tu equipo."},
+            {"actor": "servicio", "texto": "Comprueba esa sesión con CEM_API."}
           ],
-          "sale": "Un Inventor en marcha."
+          "opciones": [
+            {"respuesta": "sí", "sigue": "pedir-pieza"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "abrir-conector",
+              "titulo": "Iniciar sesión",
+              "pasa": [
+                {"actor": "conector", "texto": "Abre la ventana de inicio de sesión de CEM, que es otro programa: nunca ve tu contraseña."},
+                {"actor": "tu", "texto": "Entras con tu cuenta de CEM, o la cierras y sigues solo con la lectura de cem-inventormcp-default."},
+                {"actor": "conector", "texto": "Une tu Inventor al servicio en cuanto hay sesión."}
+              ]
+            }}
+          ]
         }
       ]
     },
@@ -68,6 +82,55 @@
       ]
     },
     {
+      "clave": "permiso",
+      "tipo": "paso",
+      "titulo": "Permiso y destino",
+      "que_es": "En cada llamada, el servicio decide si puedes hacerla y a cuál de tus Inventor va.",
+      "nodos": [
+        {
+          "clave": "rol-llega",
+          "tipo": "rombo",
+          "titulo": "¿Tu rol permite la herramienta?",
+          "decide": [
+            {"actor": "servicio", "texto": "Mira tu rol en CEM: Lector conecta y lee; Editor además modela, guarda y exporta; Admin además corre código con execute_python."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "que-inventor"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "pedir-pieza",
+              "titulo": "Rol insuficiente",
+              "pasa": [
+                {"actor": "servicio", "texto": "Contesta qué rol hace falta, sin llegar a Inventor."},
+                {"actor": "modelo", "texto": "Te lo dice."}
+              ]
+            }}
+          ]
+        },
+        {
+          "clave": "que-inventor",
+          "tipo": "rombo",
+          "titulo": "¿Se sabe a qué Inventor va?",
+          "decide": [
+            {"actor": "servicio", "texto": "Con un solo Inventor tuyo unido, va a ese; con varios, al que el modelo eligió con inventor_use_session."}
+          ],
+          "opciones": [
+            {"respuesta": "sí", "sigue": "conectar"},
+            {"respuesta": "no", "salida": {
+              "tipo": "vuelta",
+              "vuelve_a": "pedir-pieza",
+              "titulo": "Elegir Inventor",
+              "pasa": [
+                {"actor": "servicio", "texto": "Contesta que hay varios y hay que elegir, o que no hay ninguno unido."},
+                {"actor": "tu", "texto": "Dices en cuál quieres trabajar, o abres Inventor y el conector."},
+                {"actor": "modelo", "texto": "Lo elige y repite la llamada."}
+              ]
+            }}
+          ]
+        }
+      ]
+    },
+    {
       "clave": "conexion",
       "tipo": "paso",
       "titulo": "Conectar con Inventor",
@@ -80,7 +143,8 @@
           "que_es": "El enganche por COM.",
           "pasa": [
             {"actor": "modelo", "texto": "Llama a connect."},
-            {"actor": "servidor", "texto": "Busca el Inventor en marcha por COM (GetActiveObject), sin gen_py."}
+            {"actor": "conector", "texto": "Pide a COM el Inventor de la sesión y comprueba que es ese mismo proceso; si no lo es, no hace nada."},
+            {"actor": "conector", "texto": "Sin cuenta no hay elección: toma el Inventor en marcha que conteste."}
           ],
           "sale": "La conexión, o el motivo por el que no la hay."
         },
@@ -89,19 +153,7 @@
           "tipo": "rombo",
           "titulo": "¿Hay un Inventor en marcha?",
           "decide": [
-            {"actor": "servidor", "texto": "Si COM encuentra Inventor, se engancha a él y devuelve su versión."}
-          ],
-          "opciones": [
-            {"respuesta": "sí", "sigue": "crear-pieza"},
-            {"respuesta": "no", "sigue": "autostart"}
-          ]
-        },
-        {
-          "clave": "autostart",
-          "tipo": "rombo",
-          "titulo": "¿Puede arrancarlo?",
-          "decide": [
-            {"actor": "servidor", "texto": "Solo arranca Inventor si se lanzó con INVENTOR_AUTOSTART=1, y entonces lo muestra si visible es true."}
+            {"actor": "conector", "texto": "Si COM encuentra Inventor, se engancha a él y devuelve su versión."}
           ],
           "opciones": [
             {"respuesta": "sí", "sigue": "crear-pieza"},
@@ -110,7 +162,7 @@
               "vuelve_a": "conectar",
               "titulo": "Inventor no está abierto",
               "pasa": [
-                {"actor": "servidor", "texto": "Devuelve el error: arranca Inventor y vuelve a llamar a connect."},
+                {"actor": "conector", "texto": "Devuelve el error: arranca Inventor y vuelve a llamar a connect."},
                 {"actor": "modelo", "texto": "Te pide que abras Inventor; nunca lo arranca por otro camino."},
                 {"actor": "tu", "texto": "Abres Inventor."}
               ]
@@ -132,7 +184,7 @@
           "que_es": "Una pieza nueva, o la pieza que ya está activa.",
           "pasa": [
             {"actor": "modelo", "texto": "Llama a create_part con la plantilla métrica, inglesa, de chapa o con la ruta de una plantilla; o trabaja sobre la pieza activa."},
-            {"actor": "servidor", "texto": "Busca la plantilla en la carpeta de plantillas de Inventor."},
+            {"actor": "conector", "texto": "Busca la plantilla en la carpeta de plantillas de Inventor."},
             {"actor": "inventor", "texto": "Abre la pieza nueva sin guardar."}
           ],
           "sale": "Una pieza activa."
@@ -142,7 +194,7 @@
           "tipo": "rombo",
           "titulo": "¿El documento activo es una pieza?",
           "decide": [
-            {"actor": "servidor", "texto": "Cada herramienta de geometría mira que haya un documento activo y que sea una pieza."}
+            {"actor": "conector", "texto": "Cada herramienta de geometría mira que haya un documento activo y que sea una pieza."}
           ],
           "opciones": [
             {"respuesta": "sí", "sigue": "bocetar"},
@@ -151,7 +203,7 @@
               "vuelve_a": "crear-pieza",
               "titulo": "No hay pieza activa",
               "pasa": [
-                {"actor": "servidor", "texto": "Devuelve el error sin tocar nada."},
+                {"actor": "conector", "texto": "Devuelve el error sin tocar nada."},
                 {"actor": "modelo", "texto": "Crea una pieza o te pide que actives la tuya."}
               ]
             }}
@@ -172,7 +224,7 @@
           "que_es": "Un boceto en un plano XY, XZ o YZ, desplazado o sobre una cara del sólido.",
           "pasa": [
             {"actor": "modelo", "texto": "Llama a create_sketch y dibuja con draw_rectangle, draw_circle, draw_line, draw_polygon o draw_closed_profile."},
-            {"actor": "servidor", "texto": "Pasa los milímetros a centímetros y añade las cotas que cada herramienta declara, como el diámetro de un círculo."}
+            {"actor": "conector", "texto": "Pasa los milímetros a centímetros y añade las cotas que cada herramienta declara, como el diámetro de un círculo."}
           ],
           "sale": "Un boceto con su perfil."
         },
@@ -186,9 +238,10 @@
             {"actor": "modelo", "texto": "Puede agruparlas con transaction: begin, y después commit o abort, que deshace todo de una vez."},
             {"actor": "modelo", "texto": "Usa get_parameters, set_parameter y add_parameter para las cotas con nombre, y delete_feature o suppress_feature para quitar operaciones."},
             {"actor": "inventor", "texto": "Construye cada operación."},
-            {"actor": "servidor", "texto": "Devuelve el nombre de la operación con el volumen, las caras y las aristas del sólido y cuánto cambió el volumen."}
+            {"actor": "conector", "texto": "Devuelve el nombre de la operación con el volumen, las caras y las aristas del sólido y cuánto cambió el volumen."},
+            {"actor": "conector", "texto": "Mientras haya abierto otro Inventor que no puede alcanzar, cada cambio dice también a qué documento fue."}
           ],
-          "detalle": "Lo que ninguna herramienta cubre lo hace el modelo con execute_python, sobre la conexión viva, con las variables guardadas entre llamadas. reload_api vuelve a cargar src/inventor_api.py sin perder la conexión.",
+          "detalle": "Lo que ninguna herramienta cubre lo hace el modelo con execute_python, sobre la conexión viva, con las variables guardadas entre llamadas; solo si tu rol es Admin.",
           "sale": "El sólido tras la operación."
         },
         {
@@ -197,7 +250,7 @@
           "titulo": "¿Ha salido la operación?",
           "decide": [
             {"actor": "inventor", "texto": "Construye la operación o la rechaza."},
-            {"actor": "servidor", "texto": "Devuelve el error de Inventor, o el suyo: un plano o un índice que no existe, un taladro que no quita material."}
+            {"actor": "conector", "texto": "Devuelve el error de Inventor, o el suyo: un plano o un índice que no existe, un taladro que no quita material."}
           ],
           "opciones": [
             {"respuesta": "sí", "sigue": "inspeccionar"},
@@ -226,7 +279,7 @@
           "que_es": "Lo que el modelo mira para ubicar caras y aristas y para comprobar el resultado.",
           "pasa": [
             {"actor": "modelo", "texto": "Llama a inspect, status, list_features, list_edges, list_faces, find_edge o find_face."},
-            {"actor": "servidor", "texto": "Lee el volumen, la caja envolvente, las operaciones y las caras y aristas en milímetros, sin cambiar el documento."}
+            {"actor": "conector", "texto": "Lee el volumen, la caja envolvente, las operaciones y las caras y aristas en milímetros, sin cambiar el documento."}
           ],
           "sale": "El estado de la pieza."
         },
@@ -286,7 +339,7 @@
           "tipo": "rombo",
           "titulo": "¿Vale la ruta?",
           "decide": [
-            {"actor": "servidor", "texto": "Exige una ruta no vacía, la resuelve a su fichero real, a través de uniones, enlaces y nombres cortos, y la rechaza si pasa por una carpeta ACCDocs."}
+            {"actor": "conector", "texto": "Exige una ruta no vacía, la resuelve a su fichero real, a través de uniones, enlaces y nombres cortos, y la rechaza si pasa por una carpeta ACCDocs."}
           ],
           "opciones": [
             {"respuesta": "sí", "sigue": "escribir"},
@@ -295,7 +348,7 @@
               "vuelve_a": "dar-ruta",
               "titulo": "Ruta rechazada",
               "pasa": [
-                {"actor": "servidor", "texto": "Se niega sin escribir nada y dice por qué."},
+                {"actor": "conector", "texto": "Se niega sin escribir nada y dice por qué."},
                 {"actor": "modelo", "texto": "Te pide otra ruta."}
               ]
             }}
@@ -307,8 +360,8 @@
           "titulo": "Guardar o exportar",
           "que_es": "El fichero en tu ruta.",
           "pasa": [
-            {"actor": "servidor", "texto": "save_document guarda como en tu ruta; nunca guarda sobre el fichero abierto."},
-            {"actor": "servidor", "texto": "export_document usa el traductor de Inventor del formato pedido y falla si no está."},
+            {"actor": "conector", "texto": "save_document guarda como en tu ruta; nunca guarda sobre el fichero abierto."},
+            {"actor": "conector", "texto": "export_document usa el traductor de Inventor del formato pedido y falla si no está."},
             {"actor": "inventor", "texto": "Escribe el fichero."}
           ],
           "sale": "La ruta del fichero escrito."

@@ -1,14 +1,20 @@
-"""Cemengal: live test through the MCP stdio server against a running Inventor (docs/workflows/live-test.md).
+"""Cemengal: live test of the whole way against a running Inventor (docs/workflows/live-test.md).
 
-Starts the server exactly as .mcp.json declares it ("cem-inventormcp-local"), with the working folder set to %TEMP%, then,
-in a NEW unsaved part: a 100 x 60 x 10 mm plate with a tapped M8 hole, its parameters read back, the plate
-thickness changed through its parameter and read back again. Nothing is saved.
+An MCP client -> the bridge, as .mcp.json declares it ("cem-inventormcp-local") -> the service, on this computer's port
+7448 -> the connector, started as a user starts it -> Inventor. Only the people are made up: nobody signs in, and no
+saved session is read or written (both programs get a %LOCALAPPDATA% of this run's own). Close your own connector and
+any service on that port first.
+
+First it checks what tells one Inventor from another: that its main window belongs to its own process. Then, in a NEW
+unsaved part: a 100 x 60 x 10 mm plate with a tapped M8 hole, its parameters read back, the plate thickness changed
+through its parameter and read back again. Then, that a reader can look and not change, through the service and with
+no account ("cem-inventormcp-default"). Nothing is saved.
 
 Inventor is shared (the user's, other agents'), and the server only attaches. With --start the script launches
 Inventor itself, only when no Inventor process runs, and then owns that instance. With --quit it closes, without
 saving, only the documents this run created, and quits Inventor only when the script started that instance, COM is
 attached to that same process and no other document is open. Ownership is recorded through the script's own COM
-connection and the process list, not through the MCP server (security review, Low; docs/workflows/live-test.md).
+connection and the process list, not through the MCP tools (security review, Low; docs/workflows/live-test.md).
 
 Logs to %TEMP%\\Cemengal\\InventorMCP\\live-test-yyyyMMdd.log. Exit code 1 on any failed check.
 """
@@ -17,10 +23,14 @@ import asyncio
 import csv
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+import uuid
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -32,6 +42,7 @@ from src.temp_files import TempFolder
 REPO = Path(__file__).resolve().parent  # read only: .mcp.json and the .venv
 _log_file = None  # opened on the first log line, never at import
 failures = []
+JOIN_SECONDS = 60  # for the connector to find Inventor and join it to the service
 
 
 def log_file() -> Path:
@@ -53,12 +64,66 @@ def check(ok: bool, what: str) -> None:
         failures.append(what)
 
 
-def server_parameters() -> StdioServerParameters:
-    entry = json.loads((REPO / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]["cem-inventormcp-local"]
-    command = Path(entry["command"])
+@asynccontextmanager
+async def client(entry: str, folder: Path):
+    """An MCP client of one of the entries of .mcp.json, with the session saved in this folder, if any."""
+    declared = json.loads((REPO / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"][entry]
+    command = Path(declared["command"])
     if not command.is_absolute():
         command = REPO / command  # Claude Code resolves it from the project folder
-    return StdioServerParameters(command=str(command), args=entry.get("args", []), cwd=tempfile.gettempdir())
+    started = StdioServerParameters(command=str(command), args=declared.get("args", []), cwd=tempfile.gettempdir(),
+                                    env={**declared.get("env", {}), "LOCALAPPDATA": str(folder)})
+    async with stdio_client(started) as (read, write), ClientSession(read, write) as session:
+        await session.initialize()
+        yield session
+
+
+@asynccontextmanager
+async def service_and_connector(base: Path):
+    """The service on its own port, for two made-up people, and the connector in its own process. Gives the folder of
+    each person's session. The two are the same CEM user with another role, so both reach this Inventor."""
+    from cem_mcp_service.cem_api_identity import CemUser  # here, so that importing this file needs nothing of it
+    from cem_mcp_service.service import McpService
+
+    from cem_inventor_mcp import __version__
+    from cem_inventor_mcp.profile import INVENTOR
+    from cem_inventor_mcp.tools import ALL_TOOLS
+
+    people, folders = {}, {}
+    for role in ("editor", "lector"):
+        made_up = f"live-test-{uuid.uuid4().hex}"
+        people[made_up] = CemUser(1, f"{role}@example.com", role, role)
+        folders[role] = base / role
+        saved = INVENTOR.user_dir({"LOCALAPPDATA": str(folders[role])})
+        saved.mkdir(parents=True)
+        (saved / INVENTOR.session_file).write_text(made_up, encoding="ascii")
+        (saved / "service.json").write_text('{"service": "local"}', encoding="ascii")
+
+    class MadeUpPeople:
+        async def whoami(self, token):
+            return people.get(token)
+
+    service = McpService(INVENTOR, MadeUpPeople(), ALL_TOOLS, __version__)
+    listener = service.bind(INVENTOR.default_port)  # an OSError when somebody has it
+    server = service.uvicorn_server()
+    serving = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
+    serving.start()
+    connector = subprocess.Popen([sys.executable, "-P", "-m", "cem_inventor_mcp", "--transport", "connector"], cwd=REPO,
+                                 env={**os.environ, "LOCALAPPDATA": str(folders["editor"]), "PYTHONIOENCODING": "utf-8"},
+                                 stdout=(base / "connector.txt").open("wb"), stderr=subprocess.STDOUT)
+    try:
+        until = time.monotonic() + JOIN_SECONDS
+        while not service.registry.sessions(1):
+            if connector.poll() is not None or time.monotonic() > until:
+                said = (base / "connector.txt").read_text(encoding="utf-8", errors="replace").strip()
+                raise RuntimeError(f"the connector did not join an Inventor to the service; it said:\n{said}")
+            await asyncio.sleep(0.5)
+        yield folders
+    finally:
+        connector.terminate()
+        connector.wait(10)
+        server.should_exit = True
+        serving.join(10)
 
 
 async def call(session, tool: str, **args) -> str:
@@ -77,35 +142,63 @@ class ToolError(Exception):
 
 
 async def run(ownership=None) -> None:
-    async with stdio_client(server_parameters()) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            tools = (await session.list_tools()).tools
-            check(len(tools) == 36, f"list_tools: {len(tools)} tools")
+    app = attach_inventor()
+    if app is None:
+        raise RuntimeError("no Inventor is open: start one, or use --start")
+    pid, open_now = app_pid(app), inventor_pids()
+    check(pid in open_now, f"Application -> MainFrameHWND -> pid {pid}, one of the Inventors open {sorted(open_now)}")
+    check(len(open_now) == 1, "one Inventor open (with two, see the acceptance script)")
+    del app  # nothing of Inventor is held here while the connector works
 
-            check((await call(session, "connect")).startswith("Connected to running Inventor"),
-                  "connect attaches to the running Inventor")
-            created = await call(session, "create_part", template="metric")
-            if ownership is not None:
-                ownership.note_created()  # the new part is now Inventor's active document
-            check("Part created" in created, "new unsaved part")
-            await call(session, "create_sketch", plane="XY")
-            await call(session, "draw_rectangle", x=0, y=0, width=100, height=60)
-            check("V 60000" in await call(session, "extrude", distance=10), "plate volume 60,000 mm3")
-            hole = await call(session, "hole", x=25, y=0, diameter=8, tapped=True)
-            check("Hole" in hole and "(-" in hole, "tapped M8 hole removes material")
+    with tempfile.TemporaryDirectory(prefix="cem-live-test-", ignore_cleanup_errors=True) as base:
+        async with service_and_connector(Path(base)) as folders:
+            async with client("cem-inventormcp-local", folders["editor"]) as session:
+                await model(session, pid, ownership)
+            async with client("cem-inventormcp-local", folders["lector"]) as session:
+                await only_reads(session, 11, "needs the CEM role")  # its 9 and the two of sessions
+        async with client("cem-inventormcp-default", Path(base) / "nobody") as session:
+            await only_reads(session, 9, "is not read-only")
 
-            params = json.loads(await call(session, "get_parameters"))
-            thickness = next((p for p in params if p["expression"].replace(" ", "") == "10mm"), None)
-            check(thickness is not None, "the plate thickness is a parameter (10 mm)")
-            if thickness:
-                await call(session, "set_parameter", name=thickness["name"], expression="12 mm")
-                info = json.loads(await call(session, "inspect"))
-                check(info.get("bbox_mm", {}).get("z") == [0.0, 12.0], "the plate follows its parameter (Z 0..12)")
-                after = {p["name"]: p["expression"] for p in json.loads(await call(session, "get_parameters"))}
-                check(after.get(thickness["name"]).replace(" ", "") == "12mm", "parameter read back as 12 mm")
-            status = json.loads(await call(session, "status"))
-            check(status.get("full_path") == "", "the part was never saved (no file name)")
+
+async def model(session, pid: int, ownership) -> None:
+    tools = (await session.list_tools()).tools
+    check(len(tools) == 36, f"an editor lists {len(tools)} tools: 34 and the two of sessions")
+    sessions = json.loads(await call(session, "inventor_sessions"))["sessions"]
+    check([each["pid"] for each in sessions] == [pid], "the session joined is this very Inventor")
+
+    check((await call(session, "connect")).startswith("Connected to running Inventor"),
+          "connect attaches to the running Inventor")
+    created = await call(session, "create_part", template="metric")
+    if ownership is not None:
+        ownership.note_created()  # the new part is now Inventor's active document
+    check("Part created" in created, "new unsaved part")
+    await call(session, "create_sketch", plane="XY")
+    await call(session, "draw_rectangle", x=0, y=0, width=100, height=60)
+    check("V 60000" in await call(session, "extrude", distance=10), "plate volume 60,000 mm3")
+    hole = await call(session, "hole", x=25, y=0, diameter=8, tapped=True)
+    check("Hole" in hole and "(-" in hole, "tapped M8 hole removes material")
+
+    params = json.loads(await call(session, "get_parameters"))
+    thickness = next((p for p in params if p["expression"].replace(" ", "") == "10mm"), None)
+    check(thickness is not None, "the plate thickness is a parameter (10 mm)")
+    if thickness:
+        await call(session, "set_parameter", name=thickness["name"], expression="12 mm")
+        info = json.loads(await call(session, "inspect"))
+        check(info.get("bbox_mm", {}).get("z") == [0.0, 12.0], "the plate follows its parameter (Z 0..12)")
+        after = {p["name"]: p["expression"] for p in json.loads(await call(session, "get_parameters"))}
+        check(after.get(thickness["name"]).replace(" ", "") == "12mm", "parameter read back as 12 mm")
+    status = json.loads(await call(session, "status"))
+    check(status.get("full_path") == "", "the part was never saved (no file name)")
+
+
+async def only_reads(session, tools: int, refusal: str) -> None:
+    listed = (await session.list_tools()).tools
+    check(len(listed) == tools, f"a reader lists {len(listed)} tools")
+    await call(session, "connect")
+    before = await call(session, "inspect")
+    refused = await session.call_tool("extrude", {"distance": 10})
+    check(refused.isError and refusal in refused.content[0].text, "a reader's extrude is refused")
+    check(await call(session, "inspect") == before, "and the part is as it was")
 
 
 class InventorOwnership:
@@ -239,7 +332,7 @@ def main() -> int:
     try:
         ownership.begin(start=args.start)
         asyncio.run(run(ownership))
-    except Exception as exc:  # the server or Inventor broke: record it, still close our documents when asked
+    except Exception as exc:  # the service, the connector or Inventor broke: record it, still close our documents when asked
         while isinstance(exc, BaseExceptionGroup) and len(exc.exceptions) == 1:
             exc = exc.exceptions[0]  # the client's task group wraps the real error
         failures.append(f"{type(exc).__name__}: {exc}")
