@@ -49,8 +49,8 @@ class OpenInventor:
 class NoSignIn:
     """In place of the sign-in window: these people are signed in, and no test may open the real one."""
 
-    def open(self, why):
-        raise AssertionError(f"the sign-in window was asked for: {why}")
+    def open(self):
+        raise AssertionError("the sign-in window was asked for")
 
 
 class Joined:

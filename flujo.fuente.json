@@ -15,6 +15,7 @@
     {"actor": "conector", "texto": "Una herramienta de lectura nunca cambia el documento."},
     {"actor": "conector", "texto": "Nada se guarda ni se exporta sin una ruta explícita, y nunca bajo una carpeta ACCDocs."},
     {"actor": "conector", "texto": "Nunca arranca Inventor, y una llamada va a un solo Inventor: nunca salta a otro."},
+    {"actor": "conector", "texto": "Si vuelves a abrir CEM_InventorMCP con tu Inventor unido, te pregunta si cierras la conexión: espera a la orden en marcha, 60 s como mucho, y borra la sesión guardada. Cerrar su ventana conserva la sesión."},
     {"actor": "conector", "texto": "Cada sesión tiene su propia transacción y sus propias variables de execute_python; ninguna otra las ve."},
     {"actor": "servicio", "texto": "execute_python corre cualquier código, así que solo llega a un Admin y solo al Inventor de su propia cuenta; sin cuenta no existe."},
     {"actor": "modelo", "texto": "execute_python no tiene restricciones: nunca guarda, cierra ni sale de tu trabajo con ella; para guardar usa save_document con tu ruta."},
@@ -33,7 +34,7 @@
           "titulo": "Abrir Inventor y el conector",
           "que_es": "Lo que abres en tu equipo para trabajar. El Inventor en el que se dibuja es el tuyo.",
           "pasa": [
-            {"actor": "tu", "texto": "Abres Inventor en este ordenador, o dejas el que ya tienes abierto, y abres el conector."},
+            {"actor": "tu", "texto": "Abres Inventor en este ordenador, o dejas el que ya tienes abierto, y abres CEM_InventorMCP, el conector, desde el menú Inicio."},
             {"actor": "conector", "texto": "Enseña en su ventana qué Inventor ofrece; si hay otro abierto que no puede alcanzar, lo dice."}
           ],
           "sale": "El Inventor de tu equipo, localizado."
@@ -53,8 +54,8 @@
               "vuelve_a": "abrir-conector",
               "titulo": "Iniciar sesión",
               "pasa": [
-                {"actor": "conector", "texto": "Abre la ventana de inicio de sesión de CEM, que es otro programa: nunca ve tu contraseña."},
-                {"actor": "tu", "texto": "Entras con tu cuenta de CEM, o la cierras y sigues solo con la lectura de cem-inventormcp-default."},
+                {"actor": "conector", "texto": "Abre la ventana de inicio de sesión de CEM, que es otro programa: nunca ve tu contraseña. La abre solo porque has abierto CEM_InventorMCP; si la sesión caduca después, lo dice en su ventana y espera a que lo abras otra vez."},
+                {"actor": "tu", "texto": "Entras con tu cuenta de CEM, o la cancelas: el conector se cierra y sigues solo con la lectura de cem-inventormcp-default."},
                 {"actor": "conector", "texto": "Une tu Inventor al servicio en cuanto hay sesión."}
               ]
             }}

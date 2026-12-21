@@ -4,6 +4,10 @@ The service, its guard, the identity, the relay, the bridge and the instance sup
 software: every name and number that is Inventor's is here. `/inventor/*` is this repo's alone."""
 from cem_mcp_service.profile import SoftwareProfile
 
+# Opening the connector is pressing it, also with one open already, and only a press opens the sign-in window
+# (CEMENGAL/CEM_Workspace#76). Inventor has no button of its own yet: only the shortcut.
+_OPEN = "on the computer with Inventor, open CEM_InventorMCP from the Start menu"
+
 INVENTOR = SoftwareProfile(
     key="inventor",
     path_prefix="/inventor",  # /inventor/mcp and /inventor/connect
@@ -34,8 +38,8 @@ INVENTOR = SoftwareProfile(
     an_app="an Inventor",
     log_noun="inventor",
     button="CEM_InventorMCP",
-    sign_in="on the computer with Inventor, start the CEM_InventorMCP connector and sign in",
-    sign_in_again="on the computer with Inventor, close the CEM_InventorMCP connector, start it again and sign in",
+    sign_in=f"{_OPEN} and sign in",
+    sign_in_again=f"{_OPEN} again, and sign in if it asks",
     service_label="InventorMCP",
     mcp_label="Inventor MCP",
     max_sessions=8,

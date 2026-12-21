@@ -3,7 +3,7 @@
 An MCP client -> the bridge, as .mcp.json declares it ("cem-inventormcp-local") -> the service, on this computer's port
 7448 -> the connector, started as a user starts it -> Inventor. Only the people are made up: nobody signs in, and no
 saved session is read or written (both programs get a %LOCALAPPDATA% of this run's own). Close your own connector and
-any service on that port first.
+any service on that port first. The connector says in a dialog what it joined: leave it, it closes with the run.
 
 First it checks what tells one Inventor from another: that its main window belongs to its own process. Then, in a NEW
 unsaved part: a 100 x 60 x 10 mm plate with a tapped M8 hole, its parameters read back, the plate thickness changed

@@ -30,11 +30,13 @@ def test_the_window_and_what_the_code_prints_never_mix(capsys):
     assert capsys.readouterr().out == "en la ventana\n"
 
 
-def test_a_second_connector_says_so_and_ends(capsys):
+def test_opening_it_again_tells_the_one_that_is_open_and_ends(capsys):
+    """Nobody has to close it first: the open one asks the person what to do (CEMENGAL/CEM_Workspace#76)."""
     own = replace(PROGRAM, profile=replace(PROGRAM.profile, user_folder=("Cemengal", f"InventorMCP-prueba-{os.getpid()}")))
     first = OnlyOne(own.profile)  # of a name of this test's own: the user's may be open
     try:
         assert Connector.main(own) == 1
+        assert first.was_pressed()
     finally:
         first.let_go()
     assert capsys.readouterr().out == "El conector de Inventor ya está abierto en otra ventana.\n"
